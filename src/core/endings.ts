@@ -37,7 +37,7 @@ export function determineFocusAxis(
   const second = entries[1];
 
   // If reputation is maxed and top two axes are relatively close, it's a balanced utopia
-  if (finalStats.territoryPoint >= 95 && top[1] / Math.max(1, second[1]) < 1.35) {
+  if (finalStats.fame >= 95 && top[1] / Math.max(1, second[1]) < 1.35) {
     return 'balance';
   }
   return top[0];
@@ -71,15 +71,15 @@ export function evaluateEnding(
   }
 
   const axis = determineFocusAxis(initial, finalStats);
-  const tier = disasterCount === 0 ? 0 : disasterCount <= 2 ? 1 : 2;
+  const tier = disasterCount <= 1 ? 0 : disasterCount === 2 ? 1 : 2;
   const id = `${axis}_${tier}`;
 
   let rank: EndingRank = 'B';
-  if (disasterCount >= 3 || finalStats.territoryPoint >= 95) {
+  if (disasterCount >= 3 || finalStats.fame >= 95) {
     rank = 'SSS';
-  } else if (disasterCount === 2 || finalStats.territoryPoint >= 80) {
+  } else if (disasterCount === 2 || finalStats.fame >= 80) {
     rank = 'S';
-  } else if (disasterCount === 1 || finalStats.territoryPoint >= 60) {
+  } else if (disasterCount === 1 || finalStats.fame >= 60) {
     rank = 'A';
   }
 

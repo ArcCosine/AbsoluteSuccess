@@ -1,13 +1,11 @@
-export type Difficulty = 'easy' | 'normal' | 'hard';
-
-export type StatKey = 'wealth' | 'population' | 'food' | 'security' | 'territoryPoint';
+export type StatKey = 'wealth' | 'population' | 'food' | 'security' | 'fame';
 
 export interface TerritoryStats {
   wealth: number;
   population: number;
   food: number;
   security: number;
-  territoryPoint: number; // max 100
+  fame: number; // max 100
 }
 
 export type FocusAxis = 'wealth' | 'population' | 'food' | 'security' | 'balance';
@@ -41,7 +39,6 @@ export interface EndingResult {
 export type BgmMood = 'normal' | 'disaster' | 'reversal';
 
 export interface GameState {
-  difficulty: Difficulty;
   turn: number; // 1 to 6 (internal only, never shown on HUD)
   maxTurns: number;
   initialStats: TerritoryStats;

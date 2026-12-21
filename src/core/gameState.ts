@@ -1,7 +1,6 @@
 import { evaluateEnding } from './endings';
 import { pickRandomChoices } from './events';
 import type {
-  Difficulty,
   GameState,
   PolicyEvent,
   TerritoryStats,
@@ -11,56 +10,43 @@ import type {
 export const MAX_TURNS = 6;
 export const EARLY_PHASE_TURNS = 3;
 
-const DIFFICULTY_BASE: Record<Difficulty, TerritoryStats> = {
-  easy: {
-    population: 200,
-    wealth: 30_000_000,
-    food: 100,
-    security: 30,
-    territoryPoint: 10,
-  },
-  normal: {
-    population: 50,
-    wealth: 10_000_000,
-    food: 25,
-    security: 15,
-    territoryPoint: 10,
-  },
-  hard: {
-    population: 10,
-    wealth: 2_000_000,
-    food: 5,
-    security: 5,
-    territoryPoint: 10,
-  },
+export const INITIAL_STAT_RANGES: Record<keyof TerritoryStats, { min: number; max: number }> = {
+  population: { min: 10, max: 50 },
+  wealth: { min: 2_000_000, max: 10_000_000 },
+  food: { min: 5, max: 25 },
+  security: { min: 5, max: 15 },
+  fame: { min: 8, max: 12 },
 };
 
-function randomizeStat(base: number, variance = 0.2, rng: () => number = Math.random): number {
-  const factor = 1 + (rng() * 2 - 1) * variance;
-  return Math.max(1, Math.round(base * factor));
+function randomInRange(min: number, max: number, rng: () => number = Math.random): number {
+  return Math.round(min + rng() * (max - min));
 }
 
-export function generateInitialStats(
-  difficulty: Difficulty,
-  rng: () => number = Math.random
-): TerritoryStats {
-  const base = DIFFICULTY_BASE[difficulty];
+export function generateInitialStats(rng: () => number = Math.random): TerritoryStats {
   return {
-    population: randomizeStat(base.population, 0.2, rng),
-    wealth: randomizeStat(base.wealth, 0.2, rng),
-    food: randomizeStat(base.food, 0.2, rng),
-    security: randomizeStat(base.security, 0.2, rng),
-    territoryPoint: randomizeStat(base.territoryPoint, 0.2, rng),
+    population: randomInRange(
+      INITIAL_STAT_RANGES.population.min,
+      INITIAL_STAT_RANGES.population.max,
+      rng
+    ),
+    wealth: randomInRange(
+      INITIAL_STAT_RANGES.wealth.min,
+      INITIAL_STAT_RANGES.wealth.max,
+      rng
+    ),
+    food: randomInRange(INITIAL_STAT_RANGES.food.min, INITIAL_STAT_RANGES.food.max, rng),
+    security: randomInRange(
+      INITIAL_STAT_RANGES.security.min,
+      INITIAL_STAT_RANGES.security.max,
+      rng
+    ),
+    fame: randomInRange(INITIAL_STAT_RANGES.fame.min, INITIAL_STAT_RANGES.fame.max, rng),
   };
 }
 
-export function createNewGame(
-  difficulty: Difficulty,
-  rng: () => number = Math.random
-): GameState {
-  const initialStats = generateInitialStats(difficulty, rng);
+export function createNewGame(rng: () => number = Math.random): GameState {
+  const initialStats = generateInitialStats(rng);
   return {
-    difficulty,
     turn: 1,
     maxTurns: MAX_TURNS,
     initialStats: { ...initialStats },
@@ -98,8 +84,7 @@ export function applyPolicyChoice(
   let outcome: TurnOutcomeType;
 
   if (canFail) {
-    const failChance =
-      state.difficulty === 'hard' ? 0.6 : state.difficulty === 'normal' ? 0.5 : 0.4;
+    const failChance = 0.52;
     if (rng() < failChance) {
       outcome = 'failure';
     } else {
@@ -116,7 +101,7 @@ export function applyPolicyChoice(
     population: 0,
     food: 0,
     security: 0,
-    territoryPoint: 0,
+    fame: 0,
   };
 
   let nextDisasterCount = state.disasterCount;
@@ -134,7 +119,7 @@ export function applyPolicyChoice(
     const steadyScale = isEarlyPhase ? 1 : 1.3;
     for (const key of Object.keys(delta) as (keyof TerritoryStats)[]) {
       const raw = chosen.successDelta[key] ?? 0;
-      const change = key === 'territoryPoint' ? Math.round(raw) : Math.round(raw * steadyScale);
+      const change = key === 'fame' ? Math.round(raw) : Math.round(raw * steadyScale);
       delta[key] = change;
       nextStats[key] = nextStats[key] + change;
     }
@@ -142,9 +127,9 @@ export function applyPolicyChoice(
     // Reversal: massive inflation based on disasterCount!
     const mult = getReversalMultiplier(state.disasterCount);
     for (const key of Object.keys(delta) as (keyof TerritoryStats)[]) {
-      const base = chosen.reversalBonus[key] ?? (key === 'territoryPoint' ? 15 : 0);
+      const base = chosen.reversalBonus[key] ?? (key === 'fame' ? 15 : 0);
       const change =
-        key === 'territoryPoint'
+        key === 'fame'
           ? Math.round(base * (1 + state.disasterCount * 0.2))
           : Math.round(base * mult);
       delta[key] = change;
@@ -152,9 +137,11 @@ export function applyPolicyChoice(
     }
   }
 
-  // Clamp territoryPoint and security to 0..100
+  // Clamp fame and security to 0..100, and sync displayed delta to actual clamped change
   nextStats.security = Math.max(0, Math.min(100, nextStats.security));
-  nextStats.territoryPoint = Math.max(0, Math.min(100, nextStats.territoryPoint));
+  nextStats.fame = Math.max(0, Math.min(100, nextStats.fame));
+  delta.security = nextStats.security - state.stats.security;
+  delta.fame = nextStats.fame - state.stats.fame;
 
   const nextUsedIds = [...state.usedEventIds, chosen.id];
   const nextBgmMood =

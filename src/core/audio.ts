@@ -5,28 +5,38 @@ interface TrackPattern {
   tempoMs: number;
   wave: OscillatorType;
   notes: number[];
+  bassWave: OscillatorType;
+  bassNotes: number[];
 }
 
 const TRACKS: Record<Exclude<BgmTrack, 'none'>, TrackPattern> = {
   title: {
-    tempoMs: 280,
+    tempoMs: 260,
     wave: 'triangle',
-    notes: [261.63, 329.63, 392.0, 523.25, 392.0, 329.63, 349.23, 392.0],
+    notes: [261.63, 329.63, 392.0, 523.25, 493.88, 392.0, 349.23, 392.0],
+    bassWave: 'sine',
+    bassNotes: [130.81, 130.81, 196.0, 196.0, 174.61, 174.61, 196.0, 196.0],
   },
   normal: {
-    tempoMs: 360,
+    tempoMs: 340,
     wave: 'triangle',
     notes: [261.63, 329.63, 392.0, 523.25, 440.0, 392.0, 329.63, 293.66],
+    bassWave: 'sine',
+    bassNotes: [130.81, 196.0, 164.81, 196.0, 174.61, 130.81, 146.83, 196.0],
   },
   disaster: {
     tempoMs: 170,
     wave: 'sawtooth',
     notes: [220.0, 233.08, 261.63, 233.08, 220.0, 196.0, 207.65, 196.0],
+    bassWave: 'triangle',
+    bassNotes: [110.0, 110.0, 116.54, 110.0, 98.0, 98.0, 103.83, 98.0],
   },
   reversal: {
-    tempoMs: 190,
+    tempoMs: 185,
     wave: 'square',
     notes: [392.0, 440.0, 493.88, 523.25, 587.33, 659.25, 783.99, 1046.5],
+    bassWave: 'triangle',
+    bassNotes: [196.0, 196.0, 261.63, 261.63, 293.66, 329.63, 392.0, 523.25],
   },
 };
 
@@ -77,8 +87,11 @@ class AudioManager {
     const tick = () => {
       if (!this.ctx || !this.bgmGain || this.bgmVolume <= 0) return;
       if (this.ctx.state === 'suspended') return;
-      const freq = pattern.notes[this.stepIndex % pattern.notes.length];
+      const idx = this.stepIndex % pattern.notes.length;
+      const freq = pattern.notes[idx];
+      const bassFreq = pattern.bassNotes[idx];
       this.playTone(freq, (pattern.tempoMs / 1000) * 0.8, pattern.wave, this.bgmGain);
+      this.playTone(bassFreq, (pattern.tempoMs / 1000) * 0.9, pattern.bassWave, this.bgmGain);
       this.stepIndex++;
     };
     tick();

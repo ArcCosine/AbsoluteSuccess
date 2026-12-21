@@ -4,12 +4,19 @@ import { ALL_ENDING_IDS } from './core/endings';
 import { advanceTurn, applyPolicyChoice, createNewGame } from './core/gameState';
 import { i18n, SUPPORTED_LOCALES, type LocaleCode } from './core/i18n';
 import { loadSaveData, saveSaveData } from './core/storage';
-import type { Difficulty, GameState, SaveData } from './core/types';
+import type { GameState, SaveData, StatKey } from './core/types';
+
+const STAT_ICONS: Record<StatKey, string> = {
+  wealth: '💰',
+  population: '👥',
+  food: '🌾',
+  security: '🛡️',
+  fame: '👑',
+};
 import { TerritoryCanvas } from './scenes/TerritoryCanvas';
 
 type Screen =
   | 'title'
-  | 'difficulty'
   | 'game'
   | 'result'
   | 'encyclopedia'
@@ -23,6 +30,7 @@ class App {
   private game: GameState | null = null;
   private territoryCanvas: TerritoryCanvas | null = null;
   private focusIndex = 0;
+  private keyboardActive = false;
   private bgmDelayTimer: number | null = null;
 
   constructor(root: HTMLElement) {
@@ -38,6 +46,15 @@ class App {
   }
 
   private bindKeyboard(): void {
+    window.addEventListener('pointerdown', () => {
+      if (this.keyboardActive) {
+        this.keyboardActive = false;
+        this.root
+          .querySelectorAll<HTMLButtonElement>('button.nav-item.focused')
+          .forEach((btn) => btn.classList.remove('focused'));
+      }
+    });
+
     window.addEventListener('keydown', (e) => {
       audio.unlock();
       const items = Array.from(this.root.querySelectorAll<HTMLButtonElement>('button.nav-item'));
@@ -46,16 +63,27 @@ class App {
       const key = e.key;
       if (key === 'ArrowDown' || key === 'ArrowRight' || key === 'j' || key === 'l') {
         e.preventDefault();
-        this.focusIndex = (this.focusIndex + 1) % items.length;
+        if (!this.keyboardActive) {
+          this.keyboardActive = true;
+          this.focusIndex = 0;
+        } else {
+          this.focusIndex = (this.focusIndex + 1) % items.length;
+        }
         this.updateFocusHighlight(items);
       } else if (key === 'ArrowUp' || key === 'ArrowLeft' || key === 'k' || key === 'h') {
         e.preventDefault();
-        this.focusIndex = (this.focusIndex - 1 + items.length) % items.length;
+        if (!this.keyboardActive) {
+          this.keyboardActive = true;
+          this.focusIndex = items.length - 1;
+        } else {
+          this.focusIndex = (this.focusIndex - 1 + items.length) % items.length;
+        }
         this.updateFocusHighlight(items);
       } else if (key === 'Enter' || key === ' ') {
         const active = document.activeElement;
         if (active && active.tagName === 'INPUT') return;
         e.preventDefault();
+        this.keyboardActive = true;
         const target = items[this.focusIndex] ?? items[0];
         target?.click();
       } else if (key === 'Escape') {
@@ -108,12 +136,12 @@ class App {
     }
   }
 
-  private startGame(difficulty: Difficulty): void {
+  private startGame(): void {
     audio.unlock();
     audio.playSe('select');
-    this.game = createNewGame(difficulty);
+    this.game = createNewGame();
     this.goTo('game');
-    this.updateBgmForGame();
+    this.updateBgmForGame(0);
   }
 
   private choosePolicy(index: number): void {
@@ -124,9 +152,9 @@ class App {
     audio.playSe(outcome);
 
     if (this.game.ending) {
-      const tp = this.game.stats.territoryPoint;
-      if (tp > this.save.highScore) {
-        this.save.highScore = tp;
+      const fame = this.game.stats.fame;
+      if (fame > this.save.highScore) {
+        this.save.highScore = fame;
       }
       if (!this.save.unlockedEndings.includes(this.game.ending.id)) {
         this.save.unlockedEndings.push(this.game.ending.id);
@@ -162,8 +190,6 @@ class App {
     if (this.screen === 'title') {
       audio.playBgm('title');
       this.renderTitle();
-    } else if (this.screen === 'difficulty') {
-      this.renderDifficulty();
     } else if (this.screen === 'game') {
       this.renderGame();
     } else if (this.screen === 'result') {
@@ -177,7 +203,7 @@ class App {
     }
 
     const items = Array.from(this.root.querySelectorAll<HTMLButtonElement>('button.nav-item'));
-    if (items.length > 0) {
+    if (items.length > 0 && this.keyboardActive) {
       this.focusIndex = Math.min(this.focusIndex, items.length - 1);
       this.updateFocusHighlight(items);
     }
@@ -185,11 +211,14 @@ class App {
 
   private renderTitle(): void {
     this.root.innerHTML = `
-      <div class="card title-screen">
+      <div class="card title-screen" style="max-width: 640px;">
+        <div class="title-hero-wrap">
+          <img class="title-hero-img" src="./images/title-hero.jpg" alt="${i18n.t('gameTitle')}" />
+        </div>
         <h1>${i18n.t('gameTitle')}</h1>
         <p class="subtitle">${i18n.t('subtitle')}</p>
-        <div class="stat-box" style="flex-direction: row; justify-content: space-around;">
-          <span>${i18n.t('highScore')}: <strong>${this.save.highScore}/100</strong></span>
+        <p class="subtitle" style="font-size: 0.82rem;">${i18n.t('soundNotice')}</p>
+        <div class="stat-box" style="flex-direction: row; justify-content: center;">
           <span>${i18n.t('unlockedEndings')}: <strong>${this.save.unlockedEndings.length}/${ALL_ENDING_IDS.length}</strong></span>
         </div>
         <div class="btn-group">
@@ -198,14 +227,13 @@ class App {
           <button class="nav-item" data-action="howToPlay">${i18n.t('howToPlay')}</button>
           <button class="nav-item" data-action="settings">${i18n.t('settings')}</button>
         </div>
+        <p class="subtitle" style="font-size: 0.78rem; margin-top: 4px;">© 2026 Kindness / ArcCosine</p>
       </div>
       <div class="controls-hint">${i18n.t('controlsHint')}</div>
     `;
 
     this.root.querySelector('[data-action="start"]')?.addEventListener('click', () => {
-      audio.unlock();
-      audio.playSe('select');
-      this.goTo('difficulty');
+      this.startGame();
     });
     this.root.querySelector('[data-action="encyclopedia"]')?.addEventListener('click', () => {
       audio.unlock();
@@ -221,42 +249,6 @@ class App {
       audio.unlock();
       audio.playSe('select');
       this.goTo('settings');
-    });
-  }
-
-  private renderDifficulty(): void {
-    const d = i18n.getData().difficulty;
-    const diffs: Difficulty[] = ['easy', 'normal', 'hard'];
-
-    this.root.innerHTML = `
-      <div class="card center-screen">
-        <h2>${i18n.t('selectDifficulty')}</h2>
-        <div class="btn-group">
-          ${diffs
-            .map(
-              (key) => `
-            <button class="nav-item choice-btn" data-diff="${key}">
-              <span class="choice-title">${d[key].name}</span>
-              <span class="choice-desc">${d[key].desc}</span>
-            </button>
-          `
-            )
-            .join('')}
-          <button class="nav-item" data-action="back">${i18n.t('back')}</button>
-        </div>
-      </div>
-      <div class="controls-hint">${i18n.t('controlsHint')}</div>
-    `;
-
-    this.root.querySelectorAll<HTMLButtonElement>('[data-diff]').forEach((btn) => {
-      btn.addEventListener('click', () => {
-        const diff = btn.dataset.diff as Difficulty;
-        this.startGame(diff);
-      });
-    });
-    this.root.querySelector('[data-action="back"]')?.addEventListener('click', () => {
-      audio.playSe('select');
-      this.goTo('title');
     });
   }
 
@@ -278,33 +270,33 @@ class App {
 
     const hudItems = [
       {
-        label: data.stats.wealth,
+        label: `${STAT_ICONS.wealth} ${data.stats.wealth}`,
         val: i18n.formatWealth(s.wealth),
         delta: g.lastTurnResult?.delta.wealth ?? 0,
         deltaFmt: (v: number) => i18n.formatWealth(v),
       },
       {
-        label: data.stats.population,
+        label: `${STAT_ICONS.population} ${data.stats.population}`,
         val: `${i18n.formatNumber(s.population)}${data.stats.peopleUnit}`,
         delta: g.lastTurnResult?.delta.population ?? 0,
         deltaFmt: (v: number) => `${i18n.formatNumber(v)}${data.stats.peopleUnit}`,
       },
       {
-        label: data.stats.food,
+        label: `${STAT_ICONS.food} ${data.stats.food}`,
         val: i18n.formatFood(s.food),
         delta: g.lastTurnResult?.delta.food ?? 0,
         deltaFmt: (v: number) => i18n.formatFood(v),
       },
       {
-        label: data.stats.security,
+        label: `${STAT_ICONS.security} ${data.stats.security}`,
         val: `${s.security}/100`,
         delta: g.lastTurnResult?.delta.security ?? 0,
         deltaFmt: (v: number) => i18n.formatNumber(v),
       },
       {
-        label: data.stats.territoryPoint,
-        val: `${s.territoryPoint}/100`,
-        delta: g.lastTurnResult?.delta.territoryPoint ?? 0,
+        label: `${STAT_ICONS.fame} ${data.stats.fame}`,
+        val: `${s.fame}/100`,
+        delta: g.lastTurnResult?.delta.fame ?? 0,
         deltaFmt: (v: number) => i18n.formatNumber(v),
       },
     ];
@@ -336,7 +328,7 @@ class App {
         { label: data.stats.population, val: r.delta.population, fmt: (v: number) => `${i18n.formatNumber(v)}${data.stats.peopleUnit}` },
         { label: data.stats.food, val: r.delta.food, fmt: (v: number) => i18n.formatFood(v) },
         { label: data.stats.security, val: r.delta.security, fmt: (v: number) => i18n.formatNumber(v) },
-        { label: data.stats.territoryPoint, val: r.delta.territoryPoint, fmt: (v: number) => i18n.formatNumber(v) },
+        { label: data.stats.fame, val: r.delta.fame, fmt: (v: number) => i18n.formatNumber(v) },
       ].filter((d) => d.val !== 0);
 
       bottomHtml = `
@@ -363,15 +355,31 @@ class App {
             ${g.currentChoices
               .map((ev, idx) => {
                 const text = data.events[ev.id];
+                const statKeys: StatKey[] = ['wealth', 'population', 'food', 'security', 'fame'];
+                const subKeys = statKeys.filter(
+                  (k) => k !== ev.primaryAxis && (ev.successDelta[k] ?? 0) > 0
+                );
+                const mainIconHtml = `<span class="choice-icon-main" title="${data.stats[ev.primaryAxis]}">${STAT_ICONS[ev.primaryAxis]}</span>`;
+                const subIconsHtml = subKeys
+                  .map(
+                    (k) =>
+                      `<span class="choice-icon-sub" title="${data.stats[k]}">${STAT_ICONS[k]}</span>`
+                  )
+                  .join('');
+                const upIcons = `${mainIconHtml}${subIconsHtml}`;
                 return `
                   <button class="nav-item choice-btn" data-choice="${idx}">
-                    <span class="choice-title">${text.title}</span>
+                    <div class="choice-header">
+                      <span class="choice-title">${text.title}</span>
+                      <span class="choice-icons">${upIcons}</span>
+                    </div>
                     <span class="choice-desc">${text.desc}</span>
                   </button>
                 `;
               })
               .join('')}
           </div>
+          <button class="nav-item" data-action="toTitle" style="margin-top: 10px;">${i18n.t('toTitle')}</button>
         </div>
       `;
     }
@@ -379,7 +387,6 @@ class App {
     this.root.innerHTML = `
       <div class="card hud">
         ${hudHtml}
-        <button class="nav-item" data-action="pause" style="padding: 8px 12px; font-size: 0.85rem;">${i18n.t('pause')}</button>
       </div>
       <div class="canvas-wrap">
         <canvas id="territory-canvas"></canvas>
@@ -404,9 +411,11 @@ class App {
       this.territoryCanvas.start();
     }
 
-    this.root.querySelector('[data-action="pause"]')?.addEventListener('click', () => {
+    this.root.querySelector('[data-action="toTitle"]')?.addEventListener('click', () => {
+      this.clearBgmDelay();
       audio.playSe('select');
-      this.goTo('settings');
+      this.game = null;
+      this.goTo('title');
     });
     this.root.querySelector('[data-action="next"]')?.addEventListener('click', () => {
       this.nextTurnOrResult();
@@ -452,10 +461,10 @@ class App {
         pct: Math.round(((g.stats.security - g.initialStats.security) / Math.max(1, g.initialStats.security)) * 100),
       },
       {
-        label: data.stats.territoryPoint,
-        before: `${g.initialStats.territoryPoint}/100`,
-        after: `${g.stats.territoryPoint}/100`,
-        pct: Math.round(((g.stats.territoryPoint - g.initialStats.territoryPoint) / Math.max(1, g.initialStats.territoryPoint)) * 100),
+        label: data.stats.fame,
+        before: `${g.initialStats.fame}/100`,
+        after: `${g.stats.fame}/100`,
+        pct: Math.round(((g.stats.fame - g.initialStats.fame) / Math.max(1, g.initialStats.fame)) * 100),
       },
     ];
 
@@ -516,9 +525,7 @@ class App {
     }
 
     this.root.querySelector('[data-action="retry"]')?.addEventListener('click', () => {
-      audio.playSe('select');
-      this.game = null;
-      this.goTo('difficulty');
+      this.startGame();
     });
     this.root.querySelector('[data-action="encyclopedia"]')?.addEventListener('click', () => {
       audio.playSe('select');
@@ -533,9 +540,15 @@ class App {
 
   private renderEncyclopedia(): void {
     const data = i18n.getData();
+    const unlockedCount = this.save.unlockedEndings.length;
+    const totalCount = ALL_ENDING_IDS.length;
+    const pct = Math.round((unlockedCount / totalCount) * 100);
     this.root.innerHTML = `
       <div class="card center-screen" style="max-width: 740px;">
-        <h2>${i18n.t('encyclopedia')} (${this.save.unlockedEndings.length}/${ALL_ENDING_IDS.length})</h2>
+        <h2>${i18n.t('encyclopedia')} (${unlockedCount}/${totalCount} - ${pct}%)</h2>
+        <div style="width: 100%; height: 8px; background: #1a2136; border-radius: 999px; overflow: hidden; border: 1px solid #38466b;">
+          <div style="width: ${pct}%; height: 100%; background: var(--accent);"></div>
+        </div>
         <div class="gallery-grid">
           ${ALL_ENDING_IDS.map((id) => {
             const unlocked = this.save.unlockedEndings.includes(id);
@@ -554,6 +567,9 @@ class App {
                 </div>
                 <div style="font-size: 0.8rem; color: var(--muted); line-height: 1.4;">
                   ${unlocked ? end.epilogue : i18n.t('unknownCondition')}
+                </div>
+                <div style="font-size: 0.74rem; color: ${unlocked ? '#7ee7a8' : '#8da2cf'}; margin-top: 6px; padding-top: 6px; border-top: 1px solid #2e3b5e;">
+                  <strong>${i18n.t('conditionLabel')}:</strong> ${end.condition}
                 </div>
               </div>
             `;
@@ -600,7 +616,7 @@ class App {
         </div>
         <div class="btn-group">
           <button class="nav-item primary" data-action="back">${inGame ? i18n.t('resume') : i18n.t('back')}</button>
-          ${inGame ? `<button class="nav-item" data-action="quit">${i18n.t('toTitle')}</button>` : ''}
+          ${inGame ? `<button class="nav-item" data-action="quit">${i18n.t('toTitle')}</button>` : `<button class="nav-item" data-action="reset" style="border-color: var(--danger); color: #ff9c9c;">${i18n.t('resetSave')}</button>`}
         </div>
       </div>
     `;
@@ -638,6 +654,16 @@ class App {
       audio.playSe('select');
       this.game = null;
       this.goTo('title');
+    });
+
+    this.root.querySelector('[data-action="reset"]')?.addEventListener('click', () => {
+      if (window.confirm(i18n.t('resetConfirm'))) {
+        this.save.highScore = 0;
+        this.save.unlockedEndings = [];
+        saveSaveData(this.save);
+        audio.playSe('select');
+        this.render();
+      }
     });
   }
 

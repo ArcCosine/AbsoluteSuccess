@@ -25,11 +25,13 @@
     "pause": "Menu",
     "resume": "Resume",
     "selectDifficulty": "Select Territory Difficulty",
-    "highScore": "Best Territory Pt",
+    "highScore": "Best Fame",
     "unlockedEndings": "Endings Unlocked",
     "language": "Language",
     "bgmVolume": "BGM Volume",
     "seVolume": "SE Volume",
+    "resetSave": "Reset Save Data",
+    "resetConfirm": "Reset your best score and unlocked endings gallery?",
     "phaseEarly": "Early Phase",
     "phaseLate": "Comeback Phase",
     "disasterOmen": "Dark clouds gather over the territory...",
@@ -40,8 +42,10 @@
     "finalRank": "Final Rank",
     "beforeAfter": "Territory Growth",
     "newEnding": "NEW! Registered in Gallery",
+    "conditionLabel": "Unlock Condition",
     "unknownEnding": "???",
     "unknownCondition": "An undiscovered future awaits you",
+    "soundNotice": "* BGM and sound effects will play (volume & mute can be adjusted in Settings).",
     "controlsHint": "Controls: hjkl / Arrow Keys / Enter / Space / Click / Tap",
     "howToPlayBody": "You are the lord of a frontier territory. Choose various policies to develop your land.\n\nDon't worry if things go wrong early on! The more disasters pile up at first, the bigger the miraculous comeback in the late phase. Every path leads to a Good Ending!"
   },
@@ -64,7 +68,7 @@
     "population": "Population",
     "food": "Food",
     "security": "Security",
-    "territoryPoint": "Territory Pt",
+    "fame": "Fame",
     "peopleUnit": ""
   },
   "events": {
@@ -130,24 +134,185 @@
       "success": "Talented youths flourished, boosting administration and trade alike!",
       "failure": "The textbooks were way too hard, leaving the school completely empty.",
       "reversal": "A legendary sage moved into the empty hall, turning it into a famed academy for nobles across the realm!"
+    },
+    "ranch": {
+      "title": "Start a Monster Ranch",
+      "desc": "Domesticate docile horned cattle and slimes for steady milk and meat.",
+      "success": "Rich cheese and milk became signature goods, boosting food supplies!",
+      "failure": "Slimes broke the fence and nibbled on nearby crops...",
+      "reversal": "Slime residue accidentally created super-soil, making meat, dairy, and crops sell out as luxury delicacies!"
+    },
+    "orchard": {
+      "title": "Plant Herb & Fruit Orchards",
+      "desc": "Cultivate sunny hillsides with fruit trees and medicinal herbs.",
+      "success": "Vibrant harvests filled the granaries and kept citizens healthy!",
+      "failure": "Pests ruined the saplings, costing extra funds to replant...",
+      "reversal": "Rare royal truffles sprouted on the withered stumps, bringing immense food and fortune!"
+    },
+    "smithy": {
+      "title": "Invite Dwarven Smiths",
+      "desc": "Recruit master dwarven blacksmiths to craft tools and weapons.",
+      "success": "Sturdy plows and fine blades sold across the border for huge profits!",
+      "failure": "The forge ran too hot and caused a minor fire, draining repair funds.",
+      "reversal": "The intense heat accidentally forged a mythical alloy—orders poured in from every knight order on the continent!"
+    },
+    "bank": {
+      "title": "Launch a Merchant Bank",
+      "desc": "Offer low-interest loans to spark a wave of local businesses.",
+      "success": "New shops opened everywhere, sending tax revenues soaring!",
+      "failure": "Several borrowers defaulted, leaving a painful dent in the treasury...",
+      "reversal": "Those 'failed' shops suddenly went viral with eccentric ideas, repaying their loans tenfold!"
+    },
+    "wall": {
+      "title": "Build Stone Walls & Towers",
+      "desc": "Erect sturdy stone fortifications and watchtowers around the town.",
+      "success": "Imposing walls went up, letting citizens and travelers sleep in peace!",
+      "failure": "Soft ground made the wall tilt, forcing costly emergency repairs...",
+      "reversal": "The tilted wall became a slippery trap for monsters, earning fame as an 'impregnable fortress'!"
+    },
+    "golem": {
+      "title": "Deploy Ancient Golem Guards",
+      "desc": "Restore ancient magic golems found in ruins to patrol the streets.",
+      "success": "Tireless 24/7 guardians cut crime down to absolute zero!",
+      "failure": "A glitch sent a golem rampaging through the plaza!",
+      "reversal": "The impact unlocked its true core—now it protects the town AND helps build houses and farms!"
+    },
+    "housing": {
+      "title": "Build Frontier Housing",
+      "desc": "Construct cozy, affordable wooden homes for incoming settlers.",
+      "success": "Word of great housing spread fast, drawing families to settle here!",
+      "failure": "Homes stood empty as a temporary ghost town...",
+      "reversal": "Wealthy refugees from afar bought out the entire district at once, turning it into a booming city!"
+    },
+    "clinic": {
+      "title": "Open Clinic & Bathhouse",
+      "desc": "Build a free clinic and grand public bath to improve hygiene.",
+      "success": "Illness plummeted and population boomed with smiling citizens!",
+      "failure": "A herb mix-up filled the bathhouse with a horrific smell...",
+      "reversal": "The smelly bath turned out to cure all fatigue—spa tourists and settlers flocked in from everywhere!"
+    },
+    "inn": {
+      "title": "Develop an Inn District",
+      "desc": "Create a cozy, lively inn quarter that makes travelers want to stay.",
+      "success": "Half the travelers fell in love with the town and moved in permanently!",
+      "failure": "Rowdy disputes among innkeepers drove visitors away...",
+      "reversal": "Adventurers praised it as the liveliest hidden gem on the road, packing the town year-round!"
+    },
+    "greenhouse": {
+      "title": "Build Magic Greenhouses",
+      "desc": "Construct giant glass greenhouses warmed by magic stones for year-round crops.",
+      "success": "Fresh vegetables grew even in winter, skyrocketing food production!",
+      "failure": "Temperature control failed, cracking the glass and wilting the sprouts...",
+      "reversal": "Refracted sunlight through the cracked glass ripened rare tropical fruits worth a king's ransom!"
+    },
+    "fishery": {
+      "title": "Build Territory Fish Farms",
+      "desc": "Divert river water into large ponds for steady freshwater fish farming.",
+      "success": "Plump fish multiplied rapidly, filling every dinner table!",
+      "failure": "Heavy rain overflowed the ponds, washing the fish back into the river...",
+      "reversal": "The escaped fish thrived downstream, turning the whole river into a legendary fishing paradise!"
+    },
+    "mill": {
+      "title": "Construct a Waterwheel Mill",
+      "desc": "Use river currents to power a giant flour mill for long-lasting grain.",
+      "success": "Bread and ration production multiplied overnight!",
+      "failure": "The main axle snapped, halting operations for costly repairs...",
+      "reversal": "The modified millstones accidentally produced 'miracle flour' sought by royal bakers everywhere!"
+    },
+    "granary": {
+      "title": "Build Cold Underground Granaries",
+      "desc": "Construct vast underground vaults cooled by ice magic stones.",
+      "success": "Food stayed fresh for years with zero spoilage!",
+      "failure": "The vault froze solid, turning stored fruit into rock-hard ice...",
+      "reversal": "The frozen fruit became a viral gourmet sorbet craze, drawing foodies from across the realm!"
+    },
+    "workshop": {
+      "title": "Invite Magic Craft Artisans",
+      "desc": "Establish workshops producing handy household magic tools for export.",
+      "success": "Magic lamps and purifiers sold out abroad, bringing immense wealth!",
+      "failure": "A prototype exploded, blowing the roof off the workshop...",
+      "reversal": "Shards of the exploded prototype became trendy 'lucky charms' among nobles, selling for fortunes!"
+    },
+    "port": {
+      "title": "Build a River Trade Port",
+      "desc": "Construct docks large enough for grand merchant barges.",
+      "success": "River trade boomed, filling the treasury with tariffs and profits!",
+      "failure": "A barge ran aground on hidden rocks, hurting the port's reputation...",
+      "reversal": "Inspecting the rocks uncovered a sunken royal treasure and a deeper trade channel!"
+    },
+    "silk": {
+      "title": "Brand Luxury Local Crafts",
+      "desc": "Stamp the lord's crest onto fine textiles and crafts as a luxury brand.",
+      "success": "The 'Frontier Crest' became a noble status symbol commanding top prices!",
+      "failure": "Counterfeits flooded the market, tarnishing the brand's name...",
+      "reversal": "Our anti-counterfeit weave was hailed as high art, multiplying authentic prices tenfold!"
+    },
+    "barrier": {
+      "title": "Place Protective Barrier Stones",
+      "desc": "Line the territory borders with magic stones that repel monsters.",
+      "success": "Monster sightings dropped to zero, letting farmers work in peace!",
+      "failure": "Reversed runes accidentally attracted hordes of fluffy wild critters...",
+      "reversal": "Rare guardian spirits followed the critters and settled here, making the land untouchable!"
+    },
+    "beacon": {
+      "title": "Build Signal Beacon Towers",
+      "desc": "Erect watchtowers on hilltops to relay threats instantaneously.",
+      "success": "Bandits and beasts were spotted miles away, keeping order rock-solid!",
+      "failure": "Excessive drill smoke caused a false fire panic in town...",
+      "reversal": "The drill perfected a continent-leading alert network praised by neighboring lords!"
+    },
+    "knights": {
+      "title": "Found the Lord's Knight Order",
+      "desc": "Train an elite order of knights dedicated to protecting the territory.",
+      "success": "Patrolling knights inspired pride and pushed security to new heights!",
+      "failure": "A rookie's horse bolted and overturned several market stalls...",
+      "reversal": "The knights' heroic rescue of the stalls became a hit ballad, inspiring recruits from afar!"
+    },
+    "gate": {
+      "title": "Fortify Border Checkpoints",
+      "desc": "Build sturdy tollgates on the roads to inspect travelers and stop smugglers.",
+      "success": "Smugglers and bandits were shut out completely!",
+      "failure": "Strict checks caused huge merchant traffic jams and grumbling...",
+      "reversal": "The inspection caught a whole gang of wanted criminals at once, making our safety legendary!"
+    },
+    "plaza": {
+      "title": "Build a Grand Fountain Plaza",
+      "desc": "Create a lush central park with a marble fountain for citizens to gather.",
+      "success": "Laughter echoed through the plaza, inspiring travelers to move here!",
+      "failure": "Water pressure burst the pipes and flooded the square...",
+      "reversal": "The towering rainbow geyser became famed as a 'Wishing Fountain', booming the population!"
+    },
+    "theater": {
+      "title": "Construct a Civic Theater",
+      "desc": "Build a grand wooden theater for bards and traveling troupes.",
+      "success": "Cultural charm soared, drawing new residents seeking a vibrant life!",
+      "failure": "Opening night was so dull that half the audience fell asleep...",
+      "reversal": "Word spread of 'the most relaxing hall in the realm', followed by hit plays that packed the city!"
+    },
+    "orphanage": {
+      "title": "Found Youth Homes & Scholarships",
+      "desc": "Establish family support programs and scholarships for young citizens.",
+      "success": "Young families flocked to the territory for its unmatched support!",
+      "failure": "Overwhelming demand strained the budget temporarily...",
+      "reversal": "Graduates of the program grew into brilliant prodigies who supercharged the territory's growth!"
     }
   },
   "endings": {
-    "wealth_0": { "title": "Steady Merchant Town", "epilogue": "Through reliable trade, your territory blossomed into a prosperous and comfortable commercial hub." },
-    "wealth_1": { "title": "City of Clever Fortunes", "epilogue": "Early stumbles turned into unexpected business booms, drawing merchants from across the land." },
-    "wealth_2": { "title": "Legendary Golden Empire", "epilogue": "A chain reaction of disasters turned into pure profit, transforming your land into a gleaming city of gold!" },
-    "population_0": { "title": "Cozy Frontier Village", "epilogue": "Gentle growth created a warm, welcoming settlement cherished by families far and wide." },
-    "population_1": { "title": "Booming Settler Haven", "epilogue": "Your wild reforms became the talk of the realm, inspiring waves of newcomers to call it home." },
-    "population_2": { "title": "Continental Megalopolis", "epilogue": "Every setback only made the city more famous, exploding in population to become the largest metropolis on earth!" },
-    "food_0": { "title": "Peaceful Pastoral Domain", "epilogue": "Rich soil and careful farming brought four seasons of abundance and quiet happiness." },
-    "food_1": { "title": "Gourmet City of Plenty", "epilogue": "Accidental culinary breakthroughs made your territory famous among food lovers everywhere." },
-    "food_2": { "title": "Great Granary of the Realm", "epilogue": "Calamities enriched the soil beyond imagination, creating a breadbasket that feeds the entire continent!" },
-    "security_0": { "title": "Quiet & Peaceful Land", "epilogue": "Steady defense and calm governance rooted lasting peace into every corner of the territory." },
-    "security_1": { "title": "Iron-Walled Sanctuary", "epilogue": "Forged through early crises, your defenses became impenetrable to bandits and beasts alike." },
-    "security_2": { "title": "Mythic Bastion of Heroes", "epilogue": "Disasters accidentally forged an invincible fortress city where even legendary heroes gather!" },
-    "balance_0": { "title": "Domain of a Good Lord", "epilogue": "Balanced, thoughtful reforms earned the deep affection of every citizen." },
-    "balance_1": { "title": "Utopia of a Wise Ruler", "epilogue": "Your knack for turning crises into triumphs echoed to the capital, earning you eternal praise." },
-    "balance_2": { "title": "Mythic Land of Absolute Success", "epilogue": "From a disastrous start came an unbelievable reversal—a legend that will be sung for centuries!" },
-    "miracle": { "title": "[Miracle] Transcendent Utopia", "epilogue": "Wealth, Population, Food, and Security all shattered every known limit! Turning every calamity into a blessing, your territory became an eternal miracle!" }
+    "wealth_0": { "title": "Steady Merchant Town", "epilogue": "Through reliable trade, your territory blossomed into a prosperous and comfortable commercial hub.", "condition": "Highest growth in Wealth + 0-1 failures" },
+    "wealth_1": { "title": "City of Clever Fortunes", "epilogue": "Early stumbles turned into unexpected business booms, drawing merchants from across the land.", "condition": "Highest growth in Wealth + 2 failures comeback" },
+    "wealth_2": { "title": "Legendary Golden Empire", "epilogue": "A chain reaction of disasters turned into pure profit, transforming your land into a gleaming city of gold!", "condition": "Highest growth in Wealth + 3+ failures comeback" },
+    "population_0": { "title": "Cozy Frontier Village", "epilogue": "Gentle growth created a warm, welcoming settlement cherished by families far and wide.", "condition": "Highest growth in Population + 0-1 failures" },
+    "population_1": { "title": "Booming Settler Haven", "epilogue": "Your wild reforms became the talk of the realm, inspiring waves of newcomers to call it home.", "condition": "Highest growth in Population + 2 failures comeback" },
+    "population_2": { "title": "Continental Megalopolis", "epilogue": "Every setback only made the city more famous, exploding in population to become the largest metropolis on earth!", "condition": "Highest growth in Population + 3+ failures comeback" },
+    "food_0": { "title": "Peaceful Pastoral Domain", "epilogue": "Rich soil and careful farming brought four seasons of abundance and quiet happiness.", "condition": "Highest growth in Food + 0-1 failures" },
+    "food_1": { "title": "Gourmet City of Plenty", "epilogue": "Accidental culinary breakthroughs made your territory famous among food lovers everywhere.", "condition": "Highest growth in Food + 2 failures comeback" },
+    "food_2": { "title": "Great Granary of the Realm", "epilogue": "Calamities enriched the soil beyond imagination, creating a breadbasket that feeds the entire continent!", "condition": "Highest growth in Food + 3+ failures comeback" },
+    "security_0": { "title": "Quiet & Peaceful Land", "epilogue": "Steady defense and calm governance rooted lasting peace into every corner of the territory.", "condition": "Highest growth in Security + 0-1 failures" },
+    "security_1": { "title": "Iron-Walled Sanctuary", "epilogue": "Forged through early crises, your defenses became impenetrable to bandits and beasts alike.", "condition": "Highest growth in Security + 2 failures comeback" },
+    "security_2": { "title": "Mythic Bastion of Heroes", "epilogue": "Disasters accidentally forged an invincible fortress city where even legendary heroes gather!", "condition": "Highest growth in Security + 3+ failures comeback" },
+    "balance_0": { "title": "Domain of a Good Lord", "epilogue": "Balanced, thoughtful reforms earned the deep affection of every citizen.", "condition": "Fame 95+ & balanced growth + 0-1 failures" },
+    "balance_1": { "title": "Utopia of a Wise Ruler", "epilogue": "Your knack for turning crises into triumphs echoed to the capital, earning you eternal praise.", "condition": "Fame 95+ & balanced growth + 2 failures" },
+    "balance_2": { "title": "Mythic Land of Absolute Success", "epilogue": "From a disastrous start came an unbelievable reversal—a legend that will be sung for centuries!", "condition": "Fame 95+ & balanced growth + 3+ failures" },
+    "miracle": { "title": "[Miracle] Transcendent Utopia", "epilogue": "Wealth, Population, Food, and Security all shattered every known limit! Turning every calamity into a blessing, your territory became an eternal miracle!", "condition": "2+ failures (~3.3% chance), or 3+ failures with Wealth/Population/Food ≥12x initial & Security ≥95 (25% chance)" }
   }
 }

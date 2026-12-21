@@ -13,7 +13,6 @@ export interface LocaleData {
     foodUnit: string;
   };
   ui: Record<string, string>;
-  difficulty: Record<'easy' | 'normal' | 'hard', { name: string; desc: string }>;
   stats: Record<string, string>;
   events: Record<
     string,
@@ -25,7 +24,7 @@ export interface LocaleData {
       reversal: string;
     }
   >;
-  endings: Record<string, { title: string; epilogue: string }>;
+  endings: Record<string, { title: string; epilogue: string; condition: string }>;
 }
 
 export const SUPPORTED_LOCALES: { code: LocaleCode; label: string }[] = [
