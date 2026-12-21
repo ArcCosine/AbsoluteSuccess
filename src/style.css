@@ -511,3 +511,19 @@ button.lang-link.active {
     grid-template-columns: 1fr;
   }
 }
+
+@media (max-width: 480px) {
+  #app {
+    padding: 8px;
+  }
+  .card {
+    padding: 10px;
+  }
+  .growth-table {
+    font-size: 0.78rem;
+  }
+  .growth-table th,
+  .growth-table td {
+    padding: 6px 3px;
+  }
+}
