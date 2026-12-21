@@ -19,6 +19,12 @@ export const ALL_ENDING_IDS = [
   'miracle',
 ] as const;
 
+export function getEndingGalleryRank(id: string): EndingRank {
+  if (id === 'miracle' || id.endsWith('_2')) return 'SSS';
+  if (id.endsWith('_1')) return 'S';
+  return 'A';
+}
+
 export function determineFocusAxis(
   initial: TerritoryStats,
   finalStats: TerritoryStats

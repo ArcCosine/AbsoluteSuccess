@@ -1,6 +1,13 @@
 import { describe, expect, it } from 'vitest';
 import enJson from '../public/locales/en.json';
+import esJson from '../public/locales/es.json';
+import frJson from '../public/locales/fr.json';
+import itJson from '../public/locales/it.json';
 import jaJson from '../public/locales/ja.json';
+import koJson from '../public/locales/ko.json';
+import ruJson from '../public/locales/ru.json';
+import zhCnJson from '../public/locales/zh-CN.json';
+import zhTwJson from '../public/locales/zh-TW.json';
 import { ALL_ENDING_IDS, determineFocusAxis } from '../src/core/endings';
 import { pickRandomChoices, POLICY_EVENTS } from '../src/core/events';
 import {
@@ -11,9 +18,21 @@ import {
   MAX_TURNS,
 } from '../src/core/gameState';
 import { i18n, type LocaleData } from '../src/core/i18n';
+import { buildShareText, getShareUrls } from '../src/core/share';
 
 const ja = jaJson as LocaleData;
 const en = enJson as LocaleData;
+const ALL_LOCALE_FILES: Record<string, LocaleData> = {
+  ja,
+  en,
+  es: esJson as LocaleData,
+  'zh-TW': zhTwJson as LocaleData,
+  'zh-CN': zhCnJson as LocaleData,
+  ko: koJson as LocaleData,
+  fr: frJson as LocaleData,
+  it: itJson as LocaleData,
+  ru: ruJson as LocaleData,
+};
 
 describe('Core 6-turn game logic', () => {
   it('generates initial stats within the random range (between old hard and normal)', () => {
@@ -23,8 +42,8 @@ describe('Core 6-turn game logic', () => {
     expect(minGame.stats.population).toBe(10);
     expect(maxGame.stats.population).toBe(50);
 
-    expect(minGame.stats.wealth).toBe(2_000_000);
-    expect(maxGame.stats.wealth).toBe(10_000_000);
+    expect(minGame.stats.wealth).toBe(200);
+    expect(maxGame.stats.wealth).toBe(1_000);
 
     expect(minGame.stats.food).toBe(5);
     expect(maxGame.stats.food).toBe(25);
@@ -148,26 +167,63 @@ describe('Core 6-turn game logic', () => {
     expect(secState.stats.security).toBe(100);
     expect(secState.stats.fame).toBeLessThan(95);
   });
+
+  it('offers 3 distinct primary axes on the very first turn', () => {
+    let seed = 98765;
+    const rng = () => {
+      seed = (seed * 1664525 + 1013904223) >>> 0;
+      return seed / 4294967296;
+    };
+    for (let i = 0; i < 30; i++) {
+      const firstChoices = pickRandomChoices([], 3, rng);
+      const uniqueAxes = new Set(firstChoices.map((c) => c.primaryAxis));
+      expect(uniqueAxes.size).toBe(3);
+      expect(firstChoices.every((c) => (c.successDelta.fame ?? 0) > 0)).toBe(true);
+    }
+  });
 });
 
-describe('i18n JSON integrity', () => {
-  it('has all 16 endings and all events in ja and en', () => {
-    for (const id of ALL_ENDING_IDS) {
-      expect(ja.endings[id]?.title).toBeTruthy();
-      expect(en.endings[id]?.title).toBeTruthy();
-    }
+describe('i18n JSON integrity (all 9 languages)', () => {
+  it('has all UI keys, 32 events, and 16 endings across all 9 locales', () => {
+    const requiredUiKeys = Object.keys(ja.ui);
 
-    for (const ev of POLICY_EVENTS) {
-      expect(ja.events[ev.id]?.title).toBeTruthy();
-      expect(en.events[ev.id]?.title).toBeTruthy();
+    for (const [code, locale] of Object.entries(ALL_LOCALE_FILES)) {
+      for (const uiKey of requiredUiKeys) {
+        expect(locale.ui[uiKey], `Missing ui.${uiKey} in ${code}`).toBeTruthy();
+      }
+      for (const id of ALL_ENDING_IDS) {
+        expect(locale.endings[id]?.title, `Missing ending ${id} title in ${code}`).toBeTruthy();
+        expect(
+          locale.endings[id]?.condition,
+          `Missing ending ${id} condition in ${code}`
+        ).toBeTruthy();
+      }
+      for (const ev of POLICY_EVENTS) {
+        expect(locale.events[ev.id]?.title, `Missing event ${ev.id} in ${code}`).toBeTruthy();
+      }
     }
+  });
+
+  it('builds valid SNS share text and URLs for X, Bluesky, and Facebook', () => {
+    i18n.setLocaleDataForTest('ja', ja);
+    let state = createNewGame(() => 0.5);
+    for (let t = 1; t <= MAX_TURNS; t++) {
+      state = applyPolicyChoice(state, 0, [], () => 0.99);
+      if (t < MAX_TURNS) state = advanceTurn(state, () => 0.5);
+    }
+    const text = buildShareText(state);
+    expect(text).toContain('絶対成功する領地改革');
+    const urls = getShareUrls(text, 'https://example.com');
+    expect(urls.x).toContain('twitter.com/intent/tweet');
+    expect(urls.bluesky).toContain('bsky.app/intent/compose');
+    expect(urls.facebook).toContain('facebook.com/sharer/sharer.php');
   });
 
   it('formats currency according to locale', () => {
     i18n.setLocaleDataForTest('ja', ja);
-    expect(i18n.formatWealth(10_000_000)).toBe('10,000,000円');
+    expect(i18n.formatWealth(1_000)).toBe('1,000円');
 
     i18n.setLocaleDataForTest('en', en);
-    expect(i18n.formatWealth(10_000_000)).toBe('$100,000');
+    expect(i18n.formatWealth(1_000)).toBe('$1,000');
   });
 });

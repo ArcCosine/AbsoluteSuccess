@@ -12,10 +12,10 @@
   },
   "ui": {
     "gameTitle": "絶対成功する領地改革",
-    "subtitle": "どんな選択をしても、必ず大成功にたどり着く領地経営シミュレーション",
+    "subtitle": "どんな選択をしてもバッドエンドなし！序盤のピンチや失敗さえも終盤の大逆転へと繋がり、必ず大成功（Good End）にたどり着く爽快・領地経営シミュレーションです。",
     "start": "開拓を始める",
     "encyclopedia": "エンディング図鑑",
-    "settings": "設定・言語",
+    "settings": "設定",
     "howToPlay": "遊び方",
     "back": "戻る",
     "close": "閉じる",
@@ -24,7 +24,6 @@
     "toTitle": "タイトルへ戻る",
     "pause": "メニュー",
     "resume": "再開する",
-    "selectDifficulty": "領地の難易度を選択",
     "highScore": "最高名声",
     "unlockedEndings": "エンディング達成率",
     "language": "言語 / Language",
@@ -46,8 +45,18 @@
     "unknownEnding": "？？？",
     "unknownCondition": "まだ見ぬ未来が待っています",
     "soundNotice": "※ BGM・効果音が再生されます（設定から音量調整・ミュート可能です）",
+    "shareTitle": "結果をSNSでシェア",
+    "shareX": "Xでシェア",
+    "shareBluesky": "Bluesky",
+    "shareFacebook": "Facebook",
+    "shareCopy": "結果をコピー",
+    "shareCopied": "コピーしました！",
+    "shareSaveImage": "画像保存 (PNG)",
+    "shareNative": "共有",
+    "shareMiraclePrefix": "✨【奇跡ルート達成！】✨",
+    "shareHashtag": "絶対成功する領地改革",
     "controlsHint": "操作: hjkl / 矢印キー / Enter・Space / クリック・タップ",
-    "howToPlayBody": "あなたは辺境の領主です。さまざまな施策を選び、領地を発展させましょう。\n\n序盤に失敗しても大丈夫。むしろ失敗（災い）が重なるほど、終盤で予想外の大逆転が起きて領地が爆発的に成長します。どの道を選んでも必ずGood Endに到達します！"
+    "howToPlayBody": "あなたは辺境の領主です。さまざまな施策を選び、領地を発展させましょう。\n\n序盤に失敗しても大丈夫。むしろ失敗（災い）が重なるほど、終盤で予想外の大逆転が起きて領地が爆発的に成長します。どの道を選んでも必ずGood Endに到達します！\n\n【ステータスアイコン】\n💰 富 ／ 🏠 人口 ／ 🌾 食糧 ／ 🛡️ 治安 ／ 👑 名声\n※ 各施策の右側に並んだアイコンは、その施策で伸びるステータスを表しています（先頭のアイコンが最も大きく伸びるメイン系統です）。同じ系統を選び続けると、その分野に特化した発展やエンディングを狙えます。"
   },
   "difficulty": {
     "easy": {

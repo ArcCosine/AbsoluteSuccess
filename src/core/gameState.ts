@@ -12,7 +12,7 @@ export const EARLY_PHASE_TURNS = 3;
 
 export const INITIAL_STAT_RANGES: Record<keyof TerritoryStats, { min: number; max: number }> = {
   population: { min: 10, max: 50 },
-  wealth: { min: 2_000_000, max: 10_000_000 },
+  wealth: { min: 200, max: 1_000 },
   food: { min: 5, max: 25 },
   security: { min: 5, max: 15 },
   fame: { min: 8, max: 12 },

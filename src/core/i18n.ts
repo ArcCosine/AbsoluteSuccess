@@ -1,4 +1,13 @@
-export type LocaleCode = 'ja' | 'en';
+export type LocaleCode =
+  | 'ja'
+  | 'en'
+  | 'es'
+  | 'zh-TW'
+  | 'zh-CN'
+  | 'ko'
+  | 'fr'
+  | 'it'
+  | 'ru';
 
 export interface LocaleData {
   meta: {
@@ -30,6 +39,13 @@ export interface LocaleData {
 export const SUPPORTED_LOCALES: { code: LocaleCode; label: string }[] = [
   { code: 'ja', label: '日本語' },
   { code: 'en', label: 'English' },
+  { code: 'es', label: 'Español' },
+  { code: 'zh-TW', label: '繁體中文' },
+  { code: 'zh-CN', label: '简体中文' },
+  { code: 'ko', label: '한국어' },
+  { code: 'fr', label: 'Français' },
+  { code: 'it', label: 'Italiano' },
+  { code: 'ru', label: 'Русский' },
 ];
 
 export const PLANNED_LOCALES = [

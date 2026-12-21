@@ -6,16 +6,16 @@
     "currency": {
       "symbol": "$",
       "position": "prefix",
-      "rate": 0.01
+      "rate": 1
     },
     "foodUnit": "t"
   },
   "ui": {
     "gameTitle": "Absolute Success: Territory Reform",
-    "subtitle": "No matter what you choose, your territory is destined for a Happy Ending!",
+    "subtitle": "No Bad Endings, ever! Even early setbacks and disasters fuel an explosive late-game comeback—develop your frontier territory and reach a guaranteed Happy Ending!",
     "start": "Start Reform",
     "encyclopedia": "Ending Gallery",
-    "settings": "Settings & Language",
+    "settings": "Settings",
     "howToPlay": "How to Play",
     "back": "Back",
     "close": "Close",
@@ -24,7 +24,6 @@
     "toTitle": "Title Screen",
     "pause": "Menu",
     "resume": "Resume",
-    "selectDifficulty": "Select Territory Difficulty",
     "highScore": "Best Fame",
     "unlockedEndings": "Endings Unlocked",
     "language": "Language",
@@ -46,8 +45,18 @@
     "unknownEnding": "???",
     "unknownCondition": "An undiscovered future awaits you",
     "soundNotice": "* BGM and sound effects will play (volume & mute can be adjusted in Settings).",
+    "shareTitle": "Share Result",
+    "shareX": "Share on X",
+    "shareBluesky": "Bluesky",
+    "shareFacebook": "Facebook",
+    "shareCopy": "Copy Result",
+    "shareCopied": "Copied!",
+    "shareSaveImage": "Save Image (PNG)",
+    "shareNative": "Share",
+    "shareMiraclePrefix": "✨[MIRACLE ENDING UNLOCKED!]✨",
+    "shareHashtag": "AbsoluteSuccessGame",
     "controlsHint": "Controls: hjkl / Arrow Keys / Enter / Space / Click / Tap",
-    "howToPlayBody": "You are the lord of a frontier territory. Choose various policies to develop your land.\n\nDon't worry if things go wrong early on! The more disasters pile up at first, the bigger the miraculous comeback in the late phase. Every path leads to a Good Ending!"
+    "howToPlayBody": "You are the lord of a frontier territory. Choose various policies to develop your land.\n\nDon't worry if things go wrong early on! The more disasters pile up at first, the bigger the miraculous comeback in the late phase. Every path leads to a Good Ending!\n\n[Stat Icons]\n💰 Wealth / 🏠 Population / 🌾 Food / 🛡️ Security / 👑 Fame\n* The icons on the right side of each policy show which stats will grow when chosen (the first icon is the main focus stat that grows the most). Focusing on the same stat leads to specialized growth and endings!"
   },
   "difficulty": {
     "easy": {

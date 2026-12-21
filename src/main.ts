@@ -1,14 +1,22 @@
 import './style.css';
 import { audio } from './core/audio';
-import { ALL_ENDING_IDS } from './core/endings';
+import { ALL_ENDING_IDS, getEndingGalleryRank } from './core/endings';
 import { advanceTurn, applyPolicyChoice, createNewGame } from './core/gameState';
 import { i18n, SUPPORTED_LOCALES, type LocaleCode } from './core/i18n';
+import {
+  buildShareText,
+  downloadBlob,
+  generateResultCardPng,
+  getShareUrls,
+  nativeShare,
+} from './core/share';
 import { loadSaveData, saveSaveData } from './core/storage';
 import type { GameState, SaveData, StatKey } from './core/types';
+import { FLAG_ICONS, SHARE_ICONS } from './ui/icons';
 
 const STAT_ICONS: Record<StatKey, string> = {
   wealth: '💰',
-  population: '👥',
+  population: '🏠',
   food: '🌾',
   security: '🛡️',
   fame: '👑',
@@ -227,6 +235,15 @@ class App {
           <button class="nav-item" data-action="howToPlay">${i18n.t('howToPlay')}</button>
           <button class="nav-item" data-action="settings">${i18n.t('settings')}</button>
         </div>
+        <div class="lang-links" aria-label="${i18n.t('language')}">
+          ${SUPPORTED_LOCALES.map(
+            (loc) => `
+            <button type="button" class="lang-link ${this.save.locale === loc.code ? 'active' : ''}" data-title-locale="${loc.code}">
+              ${FLAG_ICONS[loc.code]}<span>${loc.label}</span>
+            </button>
+          `
+          ).join('')}
+        </div>
         <p class="subtitle" style="font-size: 0.78rem; margin-top: 4px;">© 2026 Kindness / ArcCosine</p>
       </div>
       <div class="controls-hint">${i18n.t('controlsHint')}</div>
@@ -249,6 +266,18 @@ class App {
       audio.unlock();
       audio.playSe('select');
       this.goTo('settings');
+    });
+    this.root.querySelectorAll<HTMLButtonElement>('[data-title-locale]').forEach((btn) => {
+      btn.addEventListener('click', async () => {
+        const code = btn.dataset.titleLocale as LocaleCode;
+        if (code === this.save.locale) return;
+        this.save.locale = code;
+        saveSaveData(this.save);
+        await i18n.load(code);
+        audio.unlock();
+        audio.playSe('select');
+        this.render();
+      });
     });
   }
 
@@ -359,11 +388,11 @@ class App {
                 const subKeys = statKeys.filter(
                   (k) => k !== ev.primaryAxis && (ev.successDelta[k] ?? 0) > 0
                 );
-                const mainIconHtml = `<span class="choice-icon-main" title="${data.stats[ev.primaryAxis]}">${STAT_ICONS[ev.primaryAxis]}</span>`;
+                const mainIconHtml = `<span title="${data.stats[ev.primaryAxis]}">${STAT_ICONS[ev.primaryAxis]}</span>`;
                 const subIconsHtml = subKeys
                   .map(
                     (k) =>
-                      `<span class="choice-icon-sub" title="${data.stats[k]}">${STAT_ICONS[k]}</span>`
+                      `<span title="${data.stats[k]}">${STAT_ICONS[k]}</span>`
                   )
                   .join('');
                 const upIcons = `${mainIconHtml}${subIconsHtml}`;
@@ -387,6 +416,7 @@ class App {
     this.root.innerHTML = `
       <div class="card hud">
         ${hudHtml}
+        <button class="nav-item" data-action="settings" style="padding: 8px 12px; font-size: 0.85rem;">${i18n.t('settings')}</button>
       </div>
       <div class="canvas-wrap">
         <canvas id="territory-canvas"></canvas>
@@ -411,6 +441,10 @@ class App {
       this.territoryCanvas.start();
     }
 
+    this.root.querySelector('[data-action="settings"]')?.addEventListener('click', () => {
+      audio.playSe('select');
+      this.goTo('settings');
+    });
     this.root.querySelector('[data-action="toTitle"]')?.addEventListener('click', () => {
       this.clearBgmDelay();
       audio.playSe('select');
@@ -501,6 +535,17 @@ class App {
             </tbody>
           </table>
         </div>
+        <div style="padding-top: 10px;">
+          <div class="subtitle" style="font-size: 0.8rem; margin-bottom: 6px;">${i18n.t('shareTitle')}</div>
+          <div class="share-row">
+            <button class="nav-item share-btn" data-share="x" title="${i18n.t('shareX')}">${SHARE_ICONS.x}<span>X</span></button>
+            <button class="nav-item share-btn" data-share="bluesky" title="${i18n.t('shareBluesky')}">${SHARE_ICONS.bluesky}<span>Bluesky</span></button>
+            <button class="nav-item share-btn" data-share="facebook" title="${i18n.t('shareFacebook')}">${SHARE_ICONS.facebook}<span>Facebook</span></button>
+            <button class="nav-item share-btn" data-share="copy" title="${i18n.t('shareCopy')}">${SHARE_ICONS.copy}<span data-copy-label>${i18n.t('shareCopy')}</span></button>
+            <button class="nav-item share-btn" data-share="png" title="${i18n.t('shareSaveImage')}">${SHARE_ICONS.download}<span>PNG</span></button>
+            ${typeof navigator !== 'undefined' && typeof navigator.share === 'function' ? `<button class="nav-item share-btn" data-share="native" title="${i18n.t('shareNative')}">${SHARE_ICONS.share}<span>${i18n.t('shareNative')}</span></button>` : ''}
+          </div>
+        </div>
         <div class="btn-row">
           <button class="nav-item primary" data-action="retry">${i18n.t('retry')}</button>
           <button class="nav-item" data-action="encyclopedia">${i18n.t('encyclopedia')}</button>
@@ -523,6 +568,45 @@ class App {
       });
       this.territoryCanvas.start();
     }
+
+    const shareUrl = window.location.href;
+    const shareText = buildShareText(g);
+    const urls = getShareUrls(shareText, shareUrl);
+
+    this.root.querySelector('[data-share="x"]')?.addEventListener('click', () => {
+      audio.playSe('select');
+      window.open(urls.x, '_blank', 'noopener,noreferrer');
+    });
+    this.root.querySelector('[data-share="bluesky"]')?.addEventListener('click', () => {
+      audio.playSe('select');
+      window.open(urls.bluesky, '_blank', 'noopener,noreferrer');
+    });
+    this.root.querySelector('[data-share="facebook"]')?.addEventListener('click', () => {
+      audio.playSe('select');
+      window.open(urls.facebook, '_blank', 'noopener,noreferrer');
+    });
+    this.root.querySelector('[data-share="copy"]')?.addEventListener('click', async (e) => {
+      audio.playSe('select');
+      try {
+        await navigator.clipboard.writeText(`${shareText}\n${shareUrl}`);
+        const btn = e.currentTarget as HTMLButtonElement;
+        const label = btn.querySelector('[data-copy-label]');
+        if (label) label.textContent = i18n.t('shareCopied');
+      } catch {
+        // Ignore clipboard errors in restricted contexts
+      }
+    });
+    this.root.querySelector('[data-share="png"]')?.addEventListener('click', async () => {
+      audio.playSe('select');
+      if (!canvas) return;
+      const blob = await generateResultCardPng(canvas, g);
+      if (blob) downloadBlob(blob, 'absolute-success-result.png');
+    });
+    this.root.querySelector('[data-share="native"]')?.addEventListener('click', async () => {
+      audio.playSe('select');
+      const blob = canvas ? await generateResultCardPng(canvas, g) : null;
+      await nativeShare(shareText, shareUrl, blob);
+    });
 
     this.root.querySelector('[data-action="retry"]')?.addEventListener('click', () => {
       this.startGame();
@@ -553,6 +637,7 @@ class App {
           ${ALL_ENDING_IDS.map((id) => {
             const unlocked = this.save.unlockedEndings.includes(id);
             const end = data.endings[id];
+            const rank = getEndingGalleryRank(id);
             const cls = [
               'gallery-item',
               unlocked ? 'unlocked' : '',
@@ -563,7 +648,7 @@ class App {
             return `
               <div class="${cls}">
                 <div style="font-weight: 700; color: ${unlocked ? 'var(--accent)' : 'var(--muted)'}; margin-bottom: 4px;">
-                  ${unlocked ? end.title : i18n.t('unknownEnding')}
+                  <span class="ending-rank-tag">${rank}</span>${unlocked ? end.title : i18n.t('unknownEnding')}
                 </div>
                 <div style="font-size: 0.8rem; color: var(--muted); line-height: 1.4;">
                   ${unlocked ? end.epilogue : i18n.t('unknownCondition')}
@@ -595,18 +680,6 @@ class App {
       <div class="card center-screen">
         <h2>${i18n.t('settings')}</h2>
         <div class="setting-row">
-          <span>${i18n.t('language')}</span>
-          <div class="btn-row" style="flex: 0 0 auto;">
-            ${SUPPORTED_LOCALES.map(
-              (loc) => `
-              <button class="nav-item ${this.save.locale === loc.code ? 'primary' : ''}" data-locale="${loc.code}">
-                ${loc.label}
-              </button>
-            `
-            ).join('')}
-          </div>
-        </div>
-        <div class="setting-row">
           <span>${i18n.t('bgmVolume')}</span>
           <input type="range" id="bgm-vol" min="0" max="1" step="0.1" value="${this.save.bgmVolume}" />
         </div>
@@ -616,21 +689,10 @@ class App {
         </div>
         <div class="btn-group">
           <button class="nav-item primary" data-action="back">${inGame ? i18n.t('resume') : i18n.t('back')}</button>
-          ${inGame ? `<button class="nav-item" data-action="quit">${i18n.t('toTitle')}</button>` : `<button class="nav-item" data-action="reset" style="border-color: var(--danger); color: #ff9c9c;">${i18n.t('resetSave')}</button>`}
+          ${!inGame ? `<button class="nav-item" data-action="reset" style="border-color: var(--danger); color: #ff9c9c;">${i18n.t('resetSave')}</button>` : ''}
         </div>
       </div>
     `;
-
-    this.root.querySelectorAll<HTMLButtonElement>('[data-locale]').forEach((btn) => {
-      btn.addEventListener('click', async () => {
-        const code = btn.dataset.locale as LocaleCode;
-        this.save.locale = code;
-        saveSaveData(this.save);
-        await i18n.load(code);
-        audio.playSe('select');
-        this.render();
-      });
-    });
 
     this.root.querySelector<HTMLInputElement>('#bgm-vol')?.addEventListener('input', (e) => {
       this.save.bgmVolume = Number((e.target as HTMLInputElement).value);
@@ -648,12 +710,6 @@ class App {
     this.root.querySelector('[data-action="back"]')?.addEventListener('click', () => {
       audio.playSe('select');
       this.goTo(inGame ? 'game' : 'title');
-    });
-
-    this.root.querySelector('[data-action="quit"]')?.addEventListener('click', () => {
-      audio.playSe('select');
-      this.game = null;
-      this.goTo('title');
     });
 
     this.root.querySelector('[data-action="reset"]')?.addEventListener('click', () => {

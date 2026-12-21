@@ -1,3 +1,5 @@
+import type { LocaleCode } from './i18n';
+
 export type StatKey = 'wealth' | 'population' | 'food' | 'security' | 'fame';
 
 export interface TerritoryStats {
@@ -55,7 +57,7 @@ export interface GameState {
 export interface SaveData {
   highScore: number;
   unlockedEndings: string[];
-  locale: 'ja' | 'en';
+  locale: LocaleCode;
   bgmVolume: number;
   seVolume: number;
 }
