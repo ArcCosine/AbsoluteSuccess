@@ -1,0 +1,153 @@
+{
+  "meta": {
+    "code": "en",
+    "nativeName": "English",
+    "numberLocale": "en-US",
+    "currency": {
+      "symbol": "$",
+      "position": "prefix",
+      "rate": 0.01
+    },
+    "foodUnit": "t"
+  },
+  "ui": {
+    "gameTitle": "Absolute Success: Territory Reform",
+    "subtitle": "No matter what you choose, your territory is destined for a Happy Ending!",
+    "start": "Start Reform",
+    "encyclopedia": "Ending Gallery",
+    "settings": "Settings & Language",
+    "howToPlay": "How to Play",
+    "back": "Back",
+    "close": "Close",
+    "next": "Continue",
+    "retry": "Play Again",
+    "toTitle": "Title Screen",
+    "pause": "Menu",
+    "resume": "Resume",
+    "selectDifficulty": "Select Territory Difficulty",
+    "highScore": "Best Territory Pt",
+    "unlockedEndings": "Endings Unlocked",
+    "language": "Language",
+    "bgmVolume": "BGM Volume",
+    "seVolume": "SE Volume",
+    "phaseEarly": "Early Phase",
+    "phaseLate": "Comeback Phase",
+    "disasterOmen": "Dark clouds gather over the territory...",
+    "disasterSevere": "Calamities are piling up...!",
+    "reversalActive": "The tide is turning into a massive comeback!",
+    "choosePolicy": "Choose your next policy",
+    "resultTitle": "Reform Complete!",
+    "finalRank": "Final Rank",
+    "beforeAfter": "Territory Growth",
+    "newEnding": "NEW! Registered in Gallery",
+    "unknownEnding": "???",
+    "unknownCondition": "An undiscovered future awaits you",
+    "controlsHint": "Controls: hjkl / Arrow Keys / Enter / Space / Click / Tap",
+    "howToPlayBody": "You are the lord of a frontier territory. Choose various policies to develop your land.\n\nDon't worry if things go wrong early on! The more disasters pile up at first, the bigger the miraculous comeback in the late phase. Every path leads to a Good Ending!"
+  },
+  "difficulty": {
+    "easy": {
+      "name": "Easy",
+      "desc": "Start with ~200 citizens in a fertile, well-supplied land"
+    },
+    "normal": {
+      "name": "Normal",
+      "desc": "Start with ~50 citizens in a standard frontier village"
+    },
+    "hard": {
+      "name": "Hard",
+      "desc": "Start with ~10 citizens in a struggling, desolate hamlet"
+    }
+  },
+  "stats": {
+    "wealth": "Wealth",
+    "population": "Population",
+    "food": "Food",
+    "security": "Security",
+    "territoryPoint": "Territory Pt",
+    "peopleUnit": ""
+  },
+  "events": {
+    "irrigate": {
+      "title": "Dig a Grand Canal",
+      "desc": "Plan a massive irrigation canal from the river to the farmlands.",
+      "success": "The canal opened smoothly! Lush, drought-proof fields now stretch far and wide.",
+      "failure": "The levee burst and flooded the area with mud... Citizens are grumbling.",
+      "reversal": "The fertile silt left by the flood triggered a miracle harvest, turning the canal into a golden trade route!"
+    },
+    "merchant": {
+      "title": "Invite Traveling Merchants",
+      "desc": "Welcome a flashy, suspicious caravan and open a bustling market.",
+      "success": "Exotic goods flew off the stalls, supercharging the local economy!",
+      "failure": "The merchants fled, leaving behind heaps of worthless junk... A painful loss.",
+      "reversal": "The 'junk' turned out to be rare magic stones! Wealthy buyers from across the continent rushed in!"
+    },
+    "patrol": {
+      "title": "Form a Town Watch",
+      "desc": "Recruit sturdy youths to guard against bandits and monsters.",
+      "success": "They grew into a disciplined knightly order, making the territory super safe!",
+      "failure": "The armory exploded during training! Order was shaken for a while.",
+      "reversal": "The blast scared away all nearby monsters for good, turning the territory into the safest haven on the continent!"
+    },
+    "festival": {
+      "title": "Host a Harvest Festival",
+      "desc": "Throw a grand festival with free feasts to boost morale.",
+      "success": "Laughter echoed everywhere, and settlers flocked in after hearing the tales!",
+      "failure": "We went overboard and burned through nearly all our food reserves...",
+      "reversal": "Word of a 'ridiculously generous lord' spread afar, drawing master artisans and farmers to move here!"
+    },
+    "mine": {
+      "title": "Explore the Old Mine",
+      "desc": "Reopen an abandoned mountain shaft in search of hidden resources.",
+      "success": "Struck a rich vein of iron ore! Tool and weapon crafting boomed.",
+      "failure": "A cave-in happened, wasting funds on rescue and repairs...",
+      "reversal": "Behind the collapsed wall lay both an ancient royal treasury and a hot spring—sparking an unprecedented boom!"
+    },
+    "magicCrop": {
+      "title": "Test Glowing Seeds",
+      "desc": "Plant mysterious luminous seeds bought from a peddler across the fields.",
+      "success": "Miracle crops grew 3x faster than normal, overflowing the granaries!",
+      "failure": "The plants mutated into giant vines and turned the farms into a jungle!",
+      "reversal": "The wild vines formed a living wall that eats monsters, while their fruit became a royal delicacy!"
+    },
+    "road": {
+      "title": "Pave the Highway",
+      "desc": "Pave the bumpy dirt road connecting the territory to the royal capital.",
+      "success": "Carriage traffic doubled, bringing steady flows of goods and travelers!",
+      "failure": "Funds ran dry mid-project, leaving the road even harder to cross...",
+      "reversal": "A grand merchant stranded on the unfinished road fell in love with the town and built a massive guildhall here!"
+    },
+    "guild": {
+      "title": "Build an Adventurer Guild",
+      "desc": "Construct a tavern-guild hall to attract skilled adventurers.",
+      "success": "Monster quests were cleared in record time, making the town lively and safe!",
+      "failure": "Rowdy brawlers wrecked half the building in a tavern fight!",
+      "reversal": "Fame of the epic brawl drew S-rank adventurers to settle here—no villain dares approach now!"
+    },
+    "academy": {
+      "title": "Open a Territory Academy",
+      "desc": "Build a school where everyone can learn reading, writing, and math.",
+      "success": "Talented youths flourished, boosting administration and trade alike!",
+      "failure": "The textbooks were way too hard, leaving the school completely empty.",
+      "reversal": "A legendary sage moved into the empty hall, turning it into a famed academy for nobles across the realm!"
+    }
+  },
+  "endings": {
+    "wealth_0": { "title": "Steady Merchant Town", "epilogue": "Through reliable trade, your territory blossomed into a prosperous and comfortable commercial hub." },
+    "wealth_1": { "title": "City of Clever Fortunes", "epilogue": "Early stumbles turned into unexpected business booms, drawing merchants from across the land." },
+    "wealth_2": { "title": "Legendary Golden Empire", "epilogue": "A chain reaction of disasters turned into pure profit, transforming your land into a gleaming city of gold!" },
+    "population_0": { "title": "Cozy Frontier Village", "epilogue": "Gentle growth created a warm, welcoming settlement cherished by families far and wide." },
+    "population_1": { "title": "Booming Settler Haven", "epilogue": "Your wild reforms became the talk of the realm, inspiring waves of newcomers to call it home." },
+    "population_2": { "title": "Continental Megalopolis", "epilogue": "Every setback only made the city more famous, exploding in population to become the largest metropolis on earth!" },
+    "food_0": { "title": "Peaceful Pastoral Domain", "epilogue": "Rich soil and careful farming brought four seasons of abundance and quiet happiness." },
+    "food_1": { "title": "Gourmet City of Plenty", "epilogue": "Accidental culinary breakthroughs made your territory famous among food lovers everywhere." },
+    "food_2": { "title": "Great Granary of the Realm", "epilogue": "Calamities enriched the soil beyond imagination, creating a breadbasket that feeds the entire continent!" },
+    "security_0": { "title": "Quiet & Peaceful Land", "epilogue": "Steady defense and calm governance rooted lasting peace into every corner of the territory." },
+    "security_1": { "title": "Iron-Walled Sanctuary", "epilogue": "Forged through early crises, your defenses became impenetrable to bandits and beasts alike." },
+    "security_2": { "title": "Mythic Bastion of Heroes", "epilogue": "Disasters accidentally forged an invincible fortress city where even legendary heroes gather!" },
+    "balance_0": { "title": "Domain of a Good Lord", "epilogue": "Balanced, thoughtful reforms earned the deep affection of every citizen." },
+    "balance_1": { "title": "Utopia of a Wise Ruler", "epilogue": "Your knack for turning crises into triumphs echoed to the capital, earning you eternal praise." },
+    "balance_2": { "title": "Mythic Land of Absolute Success", "epilogue": "From a disastrous start came an unbelievable reversal—a legend that will be sung for centuries!" },
+    "miracle": { "title": "[Miracle] Transcendent Utopia", "epilogue": "Wealth, Population, Food, and Security all shattered every known limit! Turning every calamity into a blessing, your territory became an eternal miracle!" }
+  }
+}

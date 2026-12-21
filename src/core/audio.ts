@@ -1,0 +1,165 @@
+export type BgmTrack = 'title' | 'normal' | 'disaster' | 'reversal' | 'none';
+export type SeType = 'select' | 'success' | 'failure' | 'reversal';
+
+interface TrackPattern {
+  tempoMs: number;
+  wave: OscillatorType;
+  notes: number[];
+}
+
+const TRACKS: Record<Exclude<BgmTrack, 'none'>, TrackPattern> = {
+  title: {
+    tempoMs: 280,
+    wave: 'triangle',
+    notes: [261.63, 329.63, 392.0, 523.25, 392.0, 329.63, 349.23, 392.0],
+  },
+  normal: {
+    tempoMs: 360,
+    wave: 'triangle',
+    notes: [261.63, 329.63, 392.0, 523.25, 440.0, 392.0, 329.63, 293.66],
+  },
+  disaster: {
+    tempoMs: 170,
+    wave: 'sawtooth',
+    notes: [220.0, 233.08, 261.63, 233.08, 220.0, 196.0, 207.65, 196.0],
+  },
+  reversal: {
+    tempoMs: 190,
+    wave: 'square',
+    notes: [392.0, 440.0, 493.88, 523.25, 587.33, 659.25, 783.99, 1046.5],
+  },
+};
+
+class AudioManager {
+  private ctx: AudioContext | null = null;
+  private bgmGain: GainNode | null = null;
+  private seGain: GainNode | null = null;
+  private currentTrack: BgmTrack = 'none';
+  private timerId: number | null = null;
+  private stepIndex = 0;
+  private bgmVolume = 0.5;
+  private seVolume = 0.7;
+
+  unlock(): void {
+    if (!this.ctx && typeof window !== 'undefined') {
+      const AudioCtx =
+        window.AudioContext ||
+        (window as unknown as { webkitAudioContext: typeof AudioContext }).webkitAudioContext;
+      if (!AudioCtx) return;
+      this.ctx = new AudioCtx();
+      this.bgmGain = this.ctx.createGain();
+      this.seGain = this.ctx.createGain();
+      this.bgmGain.gain.value = this.bgmVolume * 0.14;
+      this.seGain.gain.value = this.seVolume * 0.25;
+      this.bgmGain.connect(this.ctx.destination);
+      this.seGain.connect(this.ctx.destination);
+    }
+    if (this.ctx && this.ctx.state === 'suspended') {
+      void this.ctx.resume();
+    }
+  }
+
+  setVolumes(bgm: number, se: number): void {
+    this.bgmVolume = Math.max(0, Math.min(1, bgm));
+    this.seVolume = Math.max(0, Math.min(1, se));
+    if (this.bgmGain) this.bgmGain.gain.value = this.bgmVolume * 0.14;
+    if (this.seGain) this.seGain.gain.value = this.seVolume * 0.25;
+  }
+
+  playBgm(track: BgmTrack): void {
+    if (this.currentTrack === track) return;
+    this.stopBgm();
+    this.currentTrack = track;
+    if (track === 'none') return;
+
+    this.stepIndex = 0;
+    const pattern = TRACKS[track];
+    const tick = () => {
+      if (!this.ctx || !this.bgmGain || this.bgmVolume <= 0) return;
+      if (this.ctx.state === 'suspended') return;
+      const freq = pattern.notes[this.stepIndex % pattern.notes.length];
+      this.playTone(freq, (pattern.tempoMs / 1000) * 0.8, pattern.wave, this.bgmGain);
+      this.stepIndex++;
+    };
+    tick();
+    this.timerId = window.setInterval(tick, pattern.tempoMs);
+  }
+
+  stopBgm(): void {
+    if (this.timerId !== null) {
+      window.clearInterval(this.timerId);
+      this.timerId = null;
+    }
+    this.currentTrack = 'none';
+  }
+
+  playSe(type: SeType): void {
+    this.unlock();
+    if (!this.ctx || !this.seGain || this.seVolume <= 0) return;
+
+    if (type === 'select') {
+      this.playTone(523.25, 0.08, 'triangle', this.seGain);
+    } else if (type === 'success') {
+      this.playSequence([523.25, 659.25, 783.99], 0.08, 'triangle', this.seGain);
+    } else if (type === 'failure') {
+      this.playSequence([246.94, 207.65, 174.61], 0.12, 'sawtooth', this.seGain);
+    } else if (type === 'reversal') {
+      this.playSequence([392.0, 523.25, 659.25, 783.99, 1046.5], 0.09, 'square', this.seGain);
+    }
+  }
+
+  playJingle(): void {
+    this.unlock();
+    this.stopBgm();
+    if (!this.ctx || !this.seGain || this.seVolume <= 0) return;
+    this.playSequence([523.25, 659.25, 783.99, 1046.5, 987.77, 1046.5], 0.14, 'triangle', this.seGain);
+  }
+
+  private playSequence(
+    freqs: number[],
+    stepSec: number,
+    wave: OscillatorType,
+    dest: AudioNode
+  ): void {
+    if (!this.ctx) return;
+    const now = this.ctx.currentTime;
+    freqs.forEach((f, idx) => {
+      this.playToneAt(f, stepSec * 0.9, wave, dest, now + idx * stepSec);
+    });
+  }
+
+  private playTone(
+    freq: number,
+    durationSec: number,
+    wave: OscillatorType,
+    dest: AudioNode
+  ): void {
+    if (!this.ctx) return;
+    this.playToneAt(freq, durationSec, wave, dest, this.ctx.currentTime);
+  }
+
+  private playToneAt(
+    freq: number,
+    durationSec: number,
+    wave: OscillatorType,
+    dest: AudioNode,
+    startTime: number
+  ): void {
+    if (!this.ctx) return;
+    const osc = this.ctx.createOscillator();
+    const env = this.ctx.createGain();
+    osc.type = wave;
+    osc.frequency.setValueAtTime(freq, startTime);
+
+    env.gain.setValueAtTime(0.001, startTime);
+    env.gain.linearRampToValueAtTime(1, startTime + 0.015);
+    env.gain.exponentialRampToValueAtTime(0.001, startTime + durationSec);
+
+    osc.connect(env);
+    env.connect(dest);
+    osc.start(startTime);
+    osc.stop(startTime + durationSec + 0.02);
+  }
+}
+
+export const audio = new AudioManager();
