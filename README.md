@@ -25,7 +25,7 @@
 2. 既存の翻訳（例：`public/locales/en.json` など）を修正するか、`public/locales/ja.json` をベースに新しい `<lang>.json` を作成してください。
 3. 以下のコマンドで全言語のキー整合性テストが実行できます：
    ```bash
-   npm test
+   bun run test
    ```
 
 ---
@@ -33,10 +33,10 @@
 ## 開発コマンド
 
 ```bash
-npm install     # 依存パッケージのインストール
-npm run dev     # 開発サーバーの起動
-npm test        # ユニットテスト・多言語JSON整合性テストの実行
-npm run build   # TypeScript型チェック + 本番ビルド (dist/)
+bun install     # 依存パッケージのインストール
+bun run dev     # 開発サーバーの起動
+bun run test    # ユニットテスト・多言語JSON整合性テストの実行
+bun run build   # TypeScript型チェック + 本番ビルド (dist/)
 ```
 
 ---

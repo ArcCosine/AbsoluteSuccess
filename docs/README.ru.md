@@ -23,17 +23,17 @@
 
 1. Все тексты игры хранятся в `public/locales/<lang>.json`.
 2. Отредактируйте существующий файл или создайте новый на основе `public/locales/ru.json`.
-3. Запустите `npm test`, чтобы проверить целостность всех ключей перевода.
+3. Запустите `bun run test`, чтобы проверить целостность всех ключей перевода.
 
 ---
 
 ## Разработка
 
 ```bash
-npm install
-npm run dev
-npm test
-npm run build
+bun install
+bun run dev
+bun run test
+bun run build
 ```
 
 ## Лицензия

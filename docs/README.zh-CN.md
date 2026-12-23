@@ -23,17 +23,17 @@
 
 1. 所有游戏文本均存放于 `public/locales/<lang>.json`。
 2. 可直接修改现有文件，或参考 `public/locales/zh-CN.json` 新增语言文件。
-3. 运行 `npm test` 即可验证所有翻译键值是否完整。
+3. 运行 `bun run test` 即可验证所有翻译键值是否完整。
 
 ---
 
 ## 开发指令
 
 ```bash
-npm install
-npm run dev
-npm test
-npm run build
+bun install
+bun run dev
+bun run test
+bun run build
 ```
 
 ## 开源协议

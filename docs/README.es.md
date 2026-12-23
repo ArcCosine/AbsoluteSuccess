@@ -23,17 +23,17 @@ Aceptamos **Pull Requests para mejorar las traducciones o añadir nuevos idiomas
 
 1. Todos los textos del juego están en `public/locales/<lang>.json`.
 2. Edita un archivo existente o crea uno nuevo basado en `public/locales/es.json`.
-3. Ejecuta `npm test` para validar que todas las claves coincidan.
+3. Ejecuta `bun run test` para validar que todas las claves coincidan.
 
 ---
 
 ## Desarrollo
 
 ```bash
-npm install
-npm run dev
-npm test
-npm run build
+bun install
+bun run dev
+bun run test
+bun run build
 ```
 
 ## Licencia

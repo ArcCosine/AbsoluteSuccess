@@ -23,17 +23,17 @@ Accettiamo volentieri **Pull Request** per migliorare le traduzioni o aggiungere
 
 1. Tutti i testi del gioco sono salvati in `public/locales/<lang>.json`.
 2. Modifica un file esistente o creane uno nuovo basato su `public/locales/it.json`.
-3. Esegui `npm test` per verificare la coerenza di tutte le chiavi.
+3. Esegui `bun run test` per verificare la coerenza di tutte le chiavi.
 
 ---
 
 ## Sviluppo
 
 ```bash
-npm install
-npm run dev
-npm test
-npm run build
+bun install
+bun run dev
+bun run test
+bun run build
 ```
 
 ## Licenza

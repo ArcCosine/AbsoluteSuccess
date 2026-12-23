@@ -23,17 +23,17 @@
 
 1. 모든 게임 텍스트는 `public/locales/<lang>.json`에 저장되어 있습니다.
 2. 기존 번역 파일을 수정하거나 `public/locales/ko.json`을 참고해 새 `<lang>.json`을 추가해 주세요.
-3. `npm test`를 실행해 모든 키 정합성을 검증할 수 있습니다.
+3. `bun run test`를 실행해 모든 키 정합성을 검증할 수 있습니다.
 
 ---
 
 ## 개발 명령어
 
 ```bash
-npm install
-npm run dev
-npm test
-npm run build
+bun install
+bun run dev
+bun run test
+bun run build
 ```
 
 ## 라이선스

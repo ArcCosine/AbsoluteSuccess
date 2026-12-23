@@ -23,17 +23,17 @@ We gladly accept **Pull Requests for more natural translations or new languages*
 
 1. All in-game text is stored in `public/locales/<lang>.json`.
 2. Edit an existing file or create a new `<lang>.json` based on `public/locales/en.json`.
-3. Run `npm test` to verify all UI keys, events, and endings match across locales.
+3. Run `bun run test` to verify all UI keys, events, and endings match across locales.
 
 ---
 
 ## Development
 
 ```bash
-npm install
-npm run dev
-npm test
-npm run build
+bun install
+bun run dev
+bun run test
+bun run build
 ```
 
 ## License

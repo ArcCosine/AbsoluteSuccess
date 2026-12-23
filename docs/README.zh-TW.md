@@ -23,17 +23,17 @@
 
 1. 所有遊戲文字皆存放於 `public/locales/<lang>.json`。
 2. 可直接修改現有檔案，或參考 `public/locales/zh-TW.json` 新增語言檔。
-3. 執行 `npm test` 即可驗證所有翻譯鍵值是否完整。
+3. 執行 `bun run test` 即可驗證所有翻譯鍵值是否完整。
 
 ---
 
 ## 開發指令
 
 ```bash
-npm install
-npm run dev
-npm test
-npm run build
+bun install
+bun run dev
+bun run test
+bun run build
 ```
 
 ## 授權條款

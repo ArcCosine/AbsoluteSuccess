@@ -23,17 +23,17 @@ Les **Pull Requests** pour améliorer les traductions ou ajouter de nouvelles la
 
 1. Tous les textes du jeu se trouvent dans `public/locales/<lang>.json`.
 2. Modifiez un fichier existant ou créez-en un nouveau à partir de `public/locales/fr.json`.
-3. Exécutez `npm test` pour vérifier la cohérence des clés.
+3. Exécutez `bun run test` pour vérifier la cohérence des clés.
 
 ---
 
 ## Développement
 
 ```bash
-npm install
-npm run dev
-npm test
-npm run build
+bun install
+bun run dev
+bun run test
+bun run build
 ```
 
 ## Licence
