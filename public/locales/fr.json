@@ -113,9 +113,9 @@
     "security_0": { "title": "Terre Calme et Sûre", "epilogue": "Une défense solide a enraciné une paix durable partout.", "condition": "Croissance max en Sécurité + 0-1 échec" },
     "security_1": { "title": "Sanctuaire Fortifié", "epilogue": "Forgées dans la crise, vos défenses sont devenues impénétrables.", "condition": "Croissance max en Sécurité + retournement après 2 échecs" },
     "security_2": { "title": "Bastion Mythique des Héros", "epilogue": "Les désastres ont forgé une forteresse invincible admirée des héros !", "condition": "Croissance max en Sécurité + grand retournement après 3+ échecs" },
-    "balance_0": { "title": "Domaine d'un Bon Seigneur", "epilogue": "Des réformes équilibrées ont gagné l'affection de tout le peuple.", "condition": "Renommée 95+ & croissance équilibrée + 0-1 échec" },
-    "balance_1": { "title": "Utopie du Sage Dirigeant", "epilogue": "Votre talent pour changer les crises en triomphes a résonné jusqu'à la capitale.", "condition": "Renommée 95+ & croissance équilibrée + 2 échecs" },
-    "balance_2": { "title": "Terre Mythique du Succès Absolu", "epilogue": "D'un début désastreux est née une légende chantée pour des siècles !", "condition": "Renommée 95+ & croissance équilibrée + 3+ échecs" },
-    "miracle": { "title": "[Miracle] Utopie Transcendante", "epilogue": "Richesse, Population, Nourriture et Sécurité ont brisé toutes les limites !", "condition": "2+ échecs (~3,3% de chance), ou 3+ échecs avec Richesse/Population/Nourriture ≥12x initial & Sécurité ≥95 (25% de chance)" }
+    "balance_0": { "title": "Domaine d'un Bon Seigneur", "epilogue": "Des réformes équilibrées ont gagné l'affection de tout le peuple.", "condition": "Renommée 85+ & croissance équilibrée + 0-1 échec" },
+    "balance_1": { "title": "Utopie du Sage Dirigeant", "epilogue": "Votre talent pour changer les crises en triomphes a résonné jusqu'à la capitale.", "condition": "Renommée 85+ & croissance équilibrée + 2 échecs" },
+    "balance_2": { "title": "Terre Mythique du Succès Absolu", "epilogue": "D'un début désastreux est née une légende chantée pour des siècles !", "condition": "Renommée 85+ & croissance équilibrée + 3+ échecs" },
+    "miracle": { "title": "[Miracle] Utopie Transcendante", "epilogue": "Richesse, Population, Nourriture et Sécurité ont brisé toutes les limites !", "condition": "2+ échecs (~6% de chance), ou 3+ échecs avec Richesse/Population/Nourriture ≥10x initial & Sécurité ≥95 (35% de chance)" }
   }
 }

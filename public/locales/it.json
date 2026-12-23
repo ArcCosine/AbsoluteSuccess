@@ -113,9 +113,9 @@
     "security_0": { "title": "Terra Tranquilla e Sicura", "epilogue": "Difesa salda e calma hanno radicato una pace duratura.", "condition": "Crescita max in Sicurezza + 0-1 fallimento" },
     "security_1": { "title": "Santuario Fortificato", "epilogue": "Forgiate nelle crisi, le tue difese sono diventate impenetrabili.", "condition": "Crescita max in Sicurezza + rimonta dopo 2 fallimenti" },
     "security_2": { "title": "Bastione Mitico degli Eroi", "epilogue": "I disastri hanno forgiato una fortezza invincibile ammirata dagli eroi!", "condition": "Crescita max in Sicurezza + grande rimonta dopo 3+ fallimenti" },
-    "balance_0": { "title": "Dominio di un Buon Signore", "epilogue": "Riforme equilibrate hanno conquistato l'affetto di tutto il popolo.", "condition": "Fama 95+ e crescita equilibrata + 0-1 fallimento" },
-    "balance_1": { "title": "Utopia del Saggio Sovrano", "epilogue": "Il tuo talento nel trasformare le crisi in trionfi è giunto alla capitale.", "condition": "Fama 95+ e crescita equilibrata + 2 fallimenti" },
-    "balance_2": { "title": "Terra Mitica del Successo Assoluto", "epilogue": "Da un inizio disastroso è nata una leggenda cantata per secoli!", "condition": "Fama 95+ e crescita equilibrata + 3+ fallimenti" },
-    "miracle": { "title": "[Miracolo] Utopia Trascendente", "epilogue": "Ricchezza, Popolazione, Cibo e Sicurezza hanno superato ogni limite!", "condition": "2+ fallimenti (~3,3% prob.), oppure 3+ fallimenti con Ricchezza/Popolazione/Cibo ≥12x iniziale e Sicurezza ≥95 (25% prob.)" }
+    "balance_0": { "title": "Dominio di un Buon Signore", "epilogue": "Riforme equilibrate hanno conquistato l'affetto di tutto il popolo.", "condition": "Fama 85+ e crescita equilibrata + 0-1 fallimento" },
+    "balance_1": { "title": "Utopia del Saggio Sovrano", "epilogue": "Il tuo talento nel trasformare le crisi in trionfi è giunto alla capitale.", "condition": "Fama 85+ e crescita equilibrata + 2 fallimenti" },
+    "balance_2": { "title": "Terra Mitica del Successo Assoluto", "epilogue": "Da un inizio disastroso è nata una leggenda cantata per secoli!", "condition": "Fama 85+ e crescita equilibrata + 3+ fallimenti" },
+    "miracle": { "title": "[Miracolo] Utopia Trascendente", "epilogue": "Ricchezza, Popolazione, Cibo e Sicurezza hanno superato ogni limite!", "condition": "2+ fallimenti (~6% prob.), oppure 3+ fallimenti con Ricchezza/Popolazione/Cibo ≥10x iniziale e Sicurezza ≥95 (35% prob.)" }
   }
 }

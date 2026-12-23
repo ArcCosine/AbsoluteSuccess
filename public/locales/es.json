@@ -113,9 +113,9 @@
     "security_0": { "title": "Tierra Tranquila y Segura", "epilogue": "Defensa firme y calma arraigaron una paz duradera.", "condition": "Mayor crecimiento en Seguridad + 0-1 fallos" },
     "security_1": { "title": "Santuario Amurallado", "epilogue": "Forjada en crisis, tu defensa se volvió impenetrable.", "condition": "Mayor crecimiento en Seguridad + remontada tras 2 fallos" },
     "security_2": { "title": "Bastión Mítico de Héroes", "epilogue": "¡Los desastres forjaron una fortaleza invencible admirada por héroes!", "condition": "Mayor crecimiento en Seguridad + gran remontada tras 3+ fallos" },
-    "balance_0": { "title": "Dominio de un Buen Señor", "epilogue": "Reformas equilibradas ganaron el cariño de todo el pueblo.", "condition": "Fama 95+ y crecimiento equilibrado + 0-1 fallos" },
-    "balance_1": { "title": "Utopía del Sabio Gobernante", "epilogue": "Tu talento para convertir crisis en triunfos resonó en la capital.", "condition": "Fama 95+ y crecimiento equilibrado + 2 fallos" },
-    "balance_2": { "title": "Tierra Mítica del Éxito Absoluto", "epilogue": "¡De un inicio desastroso nació una leyenda cantada por siglos!", "condition": "Fama 95+ y crecimiento equilibrado + 3+ fallos" },
-    "miracle": { "title": "[Milagro] Utopía Trascendente", "epilogue": "¡Riqueza, Población, Comida y Seguridad rompieron todo límite conocido!", "condition": "2+ fallos (~3.3% prob.), o 3+ fallos con Riqueza/Población/Comida ≥12x inicial y Seguridad ≥95 (25% prob.)" }
+    "balance_0": { "title": "Dominio de un Buen Señor", "epilogue": "Reformas equilibradas ganaron el cariño de todo el pueblo.", "condition": "Fama 85+ y crecimiento equilibrado + 0-1 fallos" },
+    "balance_1": { "title": "Utopía del Sabio Gobernante", "epilogue": "Tu talento para convertir crisis en triunfos resonó en la capital.", "condition": "Fama 85+ y crecimiento equilibrado + 2 fallos" },
+    "balance_2": { "title": "Tierra Mítica del Éxito Absoluto", "epilogue": "¡De un inicio desastroso nació una leyenda cantada por siglos!", "condition": "Fama 85+ y crecimiento equilibrado + 3+ fallos" },
+    "miracle": { "title": "[Milagro] Utopía Trascendente", "epilogue": "¡Riqueza, Población, Comida y Seguridad rompieron todo límite conocido!", "condition": "2+ fallos (~6% prob.), o 3+ fallos con Riqueza/Población/Comida ≥10x inicial y Seguridad ≥95 (35% prob.)" }
   }
 }

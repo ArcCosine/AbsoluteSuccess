@@ -19,6 +19,13 @@ export const ALL_ENDING_IDS = [
   'miracle',
 ] as const;
 
+export const BALANCE_FAME_THRESHOLD = 85;
+export const BALANCE_RATIO_THRESHOLD = 1.6;
+export const MIRACLE_SUPER_MULTIPLIER = 10;
+export const MIRACLE_SUPER_SECURITY = 95;
+export const MIRACLE_SUPER_CHANCE = 0.35;
+export const MIRACLE_BASE_CHANCE = 0.06;
+
 export function getEndingGalleryRank(id: string): EndingRank {
   if (id === 'miracle' || id.endsWith('_2')) return 'SSS';
   if (id.endsWith('_1')) return 'S';
@@ -42,8 +49,11 @@ export function determineFocusAxis(
   const top = entries[0];
   const second = entries[1];
 
-  // If reputation is maxed and top two axes are relatively close, it's a balanced utopia
-  if (finalStats.fame >= 95 && top[1] / Math.max(1, second[1]) < 1.35) {
+  // If reputation is high and top two axes are relatively close, it's a balanced utopia
+  if (
+    finalStats.fame >= BALANCE_FAME_THRESHOLD &&
+    top[1] / Math.max(1, second[1]) < BALANCE_RATIO_THRESHOLD
+  ) {
     return 'balance';
   }
   return top[0];
@@ -56,16 +66,16 @@ export function evaluateEnding(
   unlockedEndings: string[],
   rng: () => number = Math.random
 ): EndingResult {
-  // 16th Ending: "Miracle" (~1 in 30 chance when all 4 core stats super-inflate)
+  // 16th Ending: "Miracle" (~3% overall rate across normal runs)
   const allSuperInflated =
-    finalStats.wealth >= initial.wealth * 12 &&
-    finalStats.population >= initial.population * 12 &&
-    finalStats.food >= initial.food * 12 &&
-    finalStats.security >= 95;
+    finalStats.wealth >= initial.wealth * MIRACLE_SUPER_MULTIPLIER &&
+    finalStats.population >= initial.population * MIRACLE_SUPER_MULTIPLIER &&
+    finalStats.food >= initial.food * MIRACLE_SUPER_MULTIPLIER &&
+    finalStats.security >= MIRACLE_SUPER_SECURITY;
 
   const isMiracle =
-    (allSuperInflated && disasterCount >= 3 && rng() < 0.25) ||
-    (disasterCount >= 2 && rng() < 0.033);
+    (allSuperInflated && disasterCount >= 3 && rng() < MIRACLE_SUPER_CHANCE) ||
+    (disasterCount >= 2 && rng() < MIRACLE_BASE_CHANCE);
 
   if (isMiracle) {
     return {
@@ -80,13 +90,14 @@ export function evaluateEnding(
   const tier = disasterCount <= 1 ? 0 : disasterCount === 2 ? 1 : 2;
   const id = `${axis}_${tier}`;
 
-  let rank: EndingRank = 'B';
-  if (disasterCount >= 3 || finalStats.fame >= 95) {
+  // Align result rank strictly with tier difficulty so Tier 0 never inflates to S/SSS
+  let rank: EndingRank;
+  if (tier === 2) {
     rank = 'SSS';
-  } else if (disasterCount === 2 || finalStats.fame >= 80) {
+  } else if (tier === 1) {
     rank = 'S';
-  } else if (disasterCount === 1 || finalStats.fame >= 60) {
-    rank = 'A';
+  } else {
+    rank = disasterCount === 0 && finalStats.fame < 70 ? 'B' : 'A';
   }
 
   return {

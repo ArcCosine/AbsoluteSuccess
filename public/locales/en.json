@@ -319,9 +319,9 @@
     "security_0": { "title": "Quiet & Peaceful Land", "epilogue": "Steady defense and calm governance rooted lasting peace into every corner of the territory.", "condition": "Highest growth in Security + 0-1 failures" },
     "security_1": { "title": "Iron-Walled Sanctuary", "epilogue": "Forged through early crises, your defenses became impenetrable to bandits and beasts alike.", "condition": "Highest growth in Security + 2 failures comeback" },
     "security_2": { "title": "Mythic Bastion of Heroes", "epilogue": "Disasters accidentally forged an invincible fortress city where even legendary heroes gather!", "condition": "Highest growth in Security + 3+ failures comeback" },
-    "balance_0": { "title": "Domain of a Good Lord", "epilogue": "Balanced, thoughtful reforms earned the deep affection of every citizen.", "condition": "Fame 95+ & balanced growth + 0-1 failures" },
-    "balance_1": { "title": "Utopia of a Wise Ruler", "epilogue": "Your knack for turning crises into triumphs echoed to the capital, earning you eternal praise.", "condition": "Fame 95+ & balanced growth + 2 failures" },
-    "balance_2": { "title": "Mythic Land of Absolute Success", "epilogue": "From a disastrous start came an unbelievable reversal—a legend that will be sung for centuries!", "condition": "Fame 95+ & balanced growth + 3+ failures" },
-    "miracle": { "title": "[Miracle] Transcendent Utopia", "epilogue": "Wealth, Population, Food, and Security all shattered every known limit! Turning every calamity into a blessing, your territory became an eternal miracle!", "condition": "2+ failures (~3.3% chance), or 3+ failures with Wealth/Population/Food ≥12x initial & Security ≥95 (25% chance)" }
+    "balance_0": { "title": "Domain of a Good Lord", "epilogue": "Balanced, thoughtful reforms earned the deep affection of every citizen.", "condition": "Fame 85+ & balanced growth + 0-1 failures" },
+    "balance_1": { "title": "Utopia of a Wise Ruler", "epilogue": "Your knack for turning crises into triumphs echoed to the capital, earning you eternal praise.", "condition": "Fame 85+ & balanced growth + 2 failures" },
+    "balance_2": { "title": "Mythic Land of Absolute Success", "epilogue": "From a disastrous start came an unbelievable reversal—a legend that will be sung for centuries!", "condition": "Fame 85+ & balanced growth + 3+ failures" },
+    "miracle": { "title": "[Miracle] Transcendent Utopia", "epilogue": "Wealth, Population, Food, and Security all shattered every known limit! Turning every calamity into a blessing, your territory became an eternal miracle!", "condition": "2+ failures (~6% chance), or 3+ failures with Wealth/Population/Food ≥10x initial & Security ≥95 (35% chance)" }
   }
 }

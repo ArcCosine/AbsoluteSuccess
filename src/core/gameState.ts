@@ -9,6 +9,7 @@ import type {
 
 export const MAX_TURNS = 6;
 export const EARLY_PHASE_TURNS = 3;
+export const FAIL_CHANCE = 0.35;
 
 export const INITIAL_STAT_RANGES: Record<keyof TerritoryStats, { min: number; max: number }> = {
   population: { min: 10, max: 50 },
@@ -68,6 +69,14 @@ function getReversalMultiplier(disasterCount: number): number {
   return 9.5;
 }
 
+function getReversalFameMultiplier(disasterCount: number): number {
+  if (disasterCount <= 0) return 1;
+  if (disasterCount === 1) return 0.95;
+  if (disasterCount === 2) return 1.3;
+  if (disasterCount === 3) return 1.85;
+  return 2.5;
+}
+
 export function applyPolicyChoice(
   state: GameState,
   choiceIndex: number,
@@ -84,8 +93,7 @@ export function applyPolicyChoice(
   let outcome: TurnOutcomeType;
 
   if (canFail) {
-    const failChance = 0.52;
-    if (rng() < failChance) {
+    if (rng() < FAIL_CHANCE) {
       outcome = 'failure';
     } else {
       outcome = !isEarlyPhase && state.disasterCount > 0 ? 'reversal' : 'success';
@@ -117,21 +125,22 @@ export function applyPolicyChoice(
     }
   } else if (outcome === 'success') {
     const steadyScale = isEarlyPhase ? 1 : 1.3;
+    const steadyFameScale = isEarlyPhase ? 1 : 1.25;
     for (const key of Object.keys(delta) as (keyof TerritoryStats)[]) {
       const raw = chosen.successDelta[key] ?? 0;
-      const change = key === 'fame' ? Math.round(raw) : Math.round(raw * steadyScale);
+      const change =
+        key === 'fame' ? Math.round(raw * steadyFameScale) : Math.round(raw * steadyScale);
       delta[key] = change;
       nextStats[key] = nextStats[key] + change;
     }
   } else {
     // Reversal: massive inflation based on disasterCount!
     const mult = getReversalMultiplier(state.disasterCount);
+    const fameMult = getReversalFameMultiplier(state.disasterCount);
     for (const key of Object.keys(delta) as (keyof TerritoryStats)[]) {
       const base = chosen.reversalBonus[key] ?? (key === 'fame' ? 15 : 0);
       const change =
-        key === 'fame'
-          ? Math.round(base * (1 + state.disasterCount * 0.2))
-          : Math.round(base * mult);
+        key === 'fame' ? Math.round(base * fameMult) : Math.round(base * mult);
       delta[key] = change;
       nextStats[key] = nextStats[key] + change;
     }

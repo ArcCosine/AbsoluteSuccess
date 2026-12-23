@@ -8,13 +8,14 @@ import koJson from '../public/locales/ko.json';
 import ruJson from '../public/locales/ru.json';
 import zhCnJson from '../public/locales/zh-CN.json';
 import zhTwJson from '../public/locales/zh-TW.json';
-import { ALL_ENDING_IDS, determineFocusAxis } from '../src/core/endings';
+import { ALL_ENDING_IDS, determineFocusAxis, evaluateEnding } from '../src/core/endings';
 import { pickRandomChoices, POLICY_EVENTS } from '../src/core/events';
 import {
   advanceTurn,
   applyPolicyChoice,
   createNewGame,
   EARLY_PHASE_TURNS,
+  FAIL_CHANCE,
   MAX_TURNS,
 } from '../src/core/gameState';
 import { i18n, type LocaleData } from '../src/core/i18n';
@@ -180,6 +181,83 @@ describe('Core 6-turn game logic', () => {
       expect(uniqueAxes.size).toBe(3);
       expect(firstChoices.every((c) => (c.successDelta.fame ?? 0) > 0)).toBe(true);
     }
+  });
+
+  it('maintains strictly decreasing tier frequency (A > S > SSS > Miracle) and aligned ranks', () => {
+    expect(FAIL_CHANCE).toBeLessThan(0.4);
+
+    let seed = 20260401;
+    const rng = () => {
+      seed = (seed * 1664525 + 1013904223) >>> 0;
+      return seed / 4294967296;
+    };
+
+    const runs = 3000;
+    let tier0 = 0;
+    let tier1 = 0;
+    let tier2 = 0;
+    let miracle = 0;
+
+    for (let i = 0; i < runs; i++) {
+      let state = createNewGame(rng);
+      for (let t = 1; t <= MAX_TURNS; t++) {
+        const choiceIdx = Math.floor(rng() * state.currentChoices.length);
+        state = applyPolicyChoice(state, choiceIdx, [], rng);
+        if (t < MAX_TURNS) state = advanceTurn(state, rng);
+      }
+
+      const end = state.ending!;
+      if (end.isMiracle) {
+        miracle++;
+        expect(end.rank).toBe('SSS');
+      } else if (end.id.endsWith('_0')) {
+        tier0++;
+        expect(['B', 'A']).toContain(end.rank);
+      } else if (end.id.endsWith('_1')) {
+        tier1++;
+        expect(end.rank).toBe('S');
+      } else if (end.id.endsWith('_2')) {
+        tier2++;
+        expect(end.rank).toBe('SSS');
+      }
+    }
+
+    expect(tier0).toBeGreaterThan(tier1);
+    expect(tier1).toBeGreaterThan(tier2);
+    expect(tier2).toBeGreaterThan(miracle);
+    expect(miracle / runs).toBeGreaterThan(0.015);
+    expect(miracle / runs).toBeLessThan(0.045);
+  });
+
+  it('keeps security as focus axis even during a 4-failure grand comeback', () => {
+    let secState = createNewGame(() => 0.5);
+    const secPool = POLICY_EVENTS.filter((e) => e.primaryAxis === 'security');
+    for (let t = 1; t <= MAX_TURNS; t++) {
+      secState = { ...secState, currentChoices: [secPool[t - 1], secPool[t], secPool[t + 1]] };
+      // Fail turns 1, 2, 3, 5; turns 4 and 6 trigger 4-disaster reversals
+      const turnRng = t === MAX_TURNS ? () => 0.99 : () => 0.01;
+      secState = applyPolicyChoice(secState, 0, [], turnRng);
+      if (t < MAX_TURNS) secState = advanceTurn(secState, () => 0.5);
+    }
+    expect(secState.disasterCount).toBe(4);
+    expect(determineFocusAxis(secState.initialStats, secState.stats)).toBe('security');
+    expect(secState.ending?.id).toBe('security_2');
+    expect(secState.ending?.rank).toBe('SSS');
+  });
+
+  it('aligns evaluateEnding rank strictly with ending tier', () => {
+    const initial = { wealth: 500, population: 30, food: 15, security: 10, fame: 10 };
+    const highFame = { wealth: 5000, population: 100, food: 50, security: 80, fame: 100 };
+    const lowFame = { wealth: 5000, population: 100, food: 50, security: 80, fame: 60 };
+
+    // Tier 0 with high fame must NOT inflate to S or SSS
+    expect(evaluateEnding(initial, highFame, 0, [], () => 0.99).rank).toBe('A');
+    expect(evaluateEnding(initial, highFame, 1, [], () => 0.99).rank).toBe('A');
+    // Tier 0 with 0 disasters and low fame yields B
+    expect(evaluateEnding(initial, lowFame, 0, [], () => 0.99).rank).toBe('B');
+    // Tier 1 yields S, Tier 2 yields SSS
+    expect(evaluateEnding(initial, highFame, 2, [], () => 0.99).rank).toBe('S');
+    expect(evaluateEnding(initial, highFame, 3, [], () => 0.99).rank).toBe('SSS');
   });
 });
 
