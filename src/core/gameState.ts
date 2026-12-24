@@ -69,7 +69,7 @@ function getReversalMultiplier(disasterCount: number): number {
   return 9.5;
 }
 
-function getReversalFameMultiplier(disasterCount: number): number {
+function getReversalBoundedMultiplier(disasterCount: number): number {
   if (disasterCount <= 0) return 1;
   if (disasterCount === 1) return 0.95;
   if (disasterCount === 2) return 1.3;
@@ -134,13 +134,15 @@ export function applyPolicyChoice(
       nextStats[key] = nextStats[key] + change;
     }
   } else {
-    // Reversal: massive inflation based on disasterCount!
+    // Reversal: massive inflation for unbounded stats, natural 0..100 curve for security & fame
     const mult = getReversalMultiplier(state.disasterCount);
-    const fameMult = getReversalFameMultiplier(state.disasterCount);
+    const boundedMult = getReversalBoundedMultiplier(state.disasterCount);
     for (const key of Object.keys(delta) as (keyof TerritoryStats)[]) {
       const base = chosen.reversalBonus[key] ?? (key === 'fame' ? 15 : 0);
       const change =
-        key === 'fame' ? Math.round(base * fameMult) : Math.round(base * mult);
+        key === 'fame' || key === 'security'
+          ? Math.round(base * boundedMult)
+          : Math.round(base * mult);
       delta[key] = change;
       nextStats[key] = nextStats[key] + change;
     }

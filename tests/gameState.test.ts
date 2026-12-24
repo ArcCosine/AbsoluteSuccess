@@ -162,6 +162,13 @@ describe('Core 6-turn game logic', () => {
     for (let t = 1; t <= MAX_TURNS; t++) {
       secState = { ...secState, currentChoices: [secPool[t - 1], secPool[t], secPool[t + 1]] };
       secState = applyPolicyChoice(secState, 0, [], () => 0.99);
+      if (t === 3) {
+        // Should still have plenty of room to grow in the late phase
+        expect(secState.stats.security).toBeLessThan(70);
+      }
+      if (t === 4) {
+        expect(secState.stats.security).toBeLessThan(90);
+      }
       if (t < MAX_TURNS) secState = advanceTurn(secState, () => 0.5);
     }
     expect(determineFocusAxis(secState.initialStats, secState.stats)).toBe('security');
@@ -237,9 +244,14 @@ describe('Core 6-turn game logic', () => {
       // Fail turns 1, 2, 3, 5; turns 4 and 6 trigger 4-disaster reversals
       const turnRng = t === MAX_TURNS ? () => 0.99 : () => 0.01;
       secState = applyPolicyChoice(secState, 0, [], turnRng);
+      if (t === 4) {
+        // Turn 4 reversal should not instantly cap security to 100
+        expect(secState.stats.security).toBeLessThan(80);
+      }
       if (t < MAX_TURNS) secState = advanceTurn(secState, () => 0.5);
     }
     expect(secState.disasterCount).toBe(4);
+    expect(secState.stats.security).toBe(100);
     expect(determineFocusAxis(secState.initialStats, secState.stats)).toBe('security');
     expect(secState.ending?.id).toBe('security_2');
     expect(secState.ending?.rank).toBe('SSS');
