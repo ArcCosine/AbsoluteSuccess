@@ -29,6 +29,8 @@
     "language": "Язык / Language",
     "bgmVolume": "Громкость музыки",
     "seVolume": "Громкость эффектов",
+    "soundToggleOn": "Звук: ВКЛ (выключить)",
+    "soundToggleOff": "Звук: ВЫКЛ (включить)",
     "resetSave": "Сбросить сохранения",
     "resetConfirm": "Сбросить список открытых финалов?",
     "phaseEarly": "Начальный этап",

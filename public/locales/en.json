@@ -29,6 +29,8 @@
     "language": "Language",
     "bgmVolume": "BGM Volume",
     "seVolume": "SE Volume",
+    "soundToggleOn": "Sound: ON (click to mute)",
+    "soundToggleOff": "Sound: OFF (click to unmute)",
     "resetSave": "Reset Save Data",
     "resetConfirm": "Reset your best score and unlocked endings gallery?",
     "phaseEarly": "Early Phase",

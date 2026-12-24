@@ -29,6 +29,8 @@
     "language": "言語 / Language",
     "bgmVolume": "BGM音量",
     "seVolume": "SE音量",
+    "soundToggleOn": "サウンド: ON（タップで消音）",
+    "soundToggleOff": "サウンド: OFF（タップで音ON）",
     "resetSave": "セーブデータを初期化",
     "resetConfirm": "記録されたハイスコアとエンディング図鑑を初期化しますか？",
     "phaseEarly": "開拓期",

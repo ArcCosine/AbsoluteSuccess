@@ -29,6 +29,8 @@
     "language": "語言 / Language",
     "bgmVolume": "BGM 音量",
     "seVolume": "音效音量",
+    "soundToggleOn": "聲音：開啟（點擊靜音）",
+    "soundToggleOff": "聲音：關閉（點擊開啟）",
     "resetSave": "重置存檔",
     "resetConfirm": "確定要重置已解鎖的結局圖鑑嗎？",
     "phaseEarly": "開拓期",

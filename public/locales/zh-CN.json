@@ -29,6 +29,8 @@
     "language": "语言 / Language",
     "bgmVolume": "BGM 音量",
     "seVolume": "音效音量",
+    "soundToggleOn": "声音：开启（点击静音）",
+    "soundToggleOff": "声音：关闭（点击开启）",
     "resetSave": "重置存档",
     "resetConfirm": "确定要重置已解锁的结局图鉴吗？",
     "phaseEarly": "开拓期",

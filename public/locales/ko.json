@@ -29,6 +29,8 @@
     "language": "언어 / Language",
     "bgmVolume": "BGM 음량",
     "seVolume": "효과음 음량",
+    "soundToggleOn": "사운드: ON (눌러서 음소거)",
+    "soundToggleOff": "사운드: OFF (눌러서 소리 켜기)",
     "resetSave": "저장 데이터 초기화",
     "resetConfirm": "해금된 엔딩 도감을 초기화하시겠습니까?",
     "phaseEarly": "개척기",

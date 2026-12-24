@@ -29,6 +29,8 @@
     "language": "Langue",
     "bgmVolume": "Volume BGM",
     "seVolume": "Volume Effets",
+    "soundToggleOn": "Son : ACTIVÉ (couper le son)",
+    "soundToggleOff": "Son : DÉSACTIVÉ (activer le son)",
     "resetSave": "Réinitialiser",
     "resetConfirm": "Réinitialiser votre galerie des fins débloquées ?",
     "phaseEarly": "Phase Initiale",

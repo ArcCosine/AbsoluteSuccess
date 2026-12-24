@@ -29,6 +29,8 @@
     "language": "Lingua",
     "bgmVolume": "Volume BGM",
     "seVolume": "Volume Effetti",
+    "soundToggleOn": "Audio: ON (disattiva audio)",
+    "soundToggleOff": "Audio: OFF (attiva audio)",
     "resetSave": "Ripristina Dati",
     "resetConfirm": "Ripristinare la galleria dei finali sbloccati?",
     "phaseEarly": "Fase Iniziale",

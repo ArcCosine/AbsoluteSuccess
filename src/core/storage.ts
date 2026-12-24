@@ -9,6 +9,7 @@ const DEFAULT_SAVE: SaveData = {
   locale: 'ja',
   bgmVolume: 0.5,
   seVolume: 0.7,
+  muted: false,
 };
 
 function isSupportedLocale(val: unknown): val is LocaleCode {
@@ -26,6 +27,7 @@ export function loadSaveData(): SaveData {
       locale: isSupportedLocale(parsed.locale) ? parsed.locale : 'ja',
       bgmVolume: typeof parsed.bgmVolume === 'number' ? parsed.bgmVolume : 0.5,
       seVolume: typeof parsed.seVolume === 'number' ? parsed.seVolume : 0.7,
+      muted: typeof parsed.muted === 'boolean' ? parsed.muted : false,
     };
   } catch {
     return { ...DEFAULT_SAVE };

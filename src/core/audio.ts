@@ -49,6 +49,7 @@ class AudioManager {
   private stepIndex = 0;
   private bgmVolume = 0.5;
   private seVolume = 0.7;
+  private muted = false;
 
   unlock(): void {
     if (!this.ctx && typeof window !== 'undefined') {
@@ -59,8 +60,7 @@ class AudioManager {
       this.ctx = new AudioCtx();
       this.bgmGain = this.ctx.createGain();
       this.seGain = this.ctx.createGain();
-      this.bgmGain.gain.value = this.bgmVolume * 0.14;
-      this.seGain.gain.value = this.seVolume * 0.25;
+      this.applyGainValues();
       this.bgmGain.connect(this.ctx.destination);
       this.seGain.connect(this.ctx.destination);
     }
@@ -69,11 +69,24 @@ class AudioManager {
     }
   }
 
+  private applyGainValues(): void {
+    if (this.bgmGain) this.bgmGain.gain.value = this.muted ? 0 : this.bgmVolume * 0.14;
+    if (this.seGain) this.seGain.gain.value = this.muted ? 0 : this.seVolume * 0.25;
+  }
+
   setVolumes(bgm: number, se: number): void {
     this.bgmVolume = Math.max(0, Math.min(1, bgm));
     this.seVolume = Math.max(0, Math.min(1, se));
-    if (this.bgmGain) this.bgmGain.gain.value = this.bgmVolume * 0.14;
-    if (this.seGain) this.seGain.gain.value = this.seVolume * 0.25;
+    this.applyGainValues();
+  }
+
+  setMuted(muted: boolean): void {
+    this.muted = muted;
+    this.applyGainValues();
+  }
+
+  isMuted(): boolean {
+    return this.muted;
   }
 
   playBgm(track: BgmTrack): void {
@@ -85,7 +98,7 @@ class AudioManager {
     this.stepIndex = 0;
     const pattern = TRACKS[track];
     const tick = () => {
-      if (!this.ctx || !this.bgmGain || this.bgmVolume <= 0) return;
+      if (!this.ctx || !this.bgmGain || this.muted || this.bgmVolume <= 0) return;
       if (this.ctx.state === 'suspended') return;
       const idx = this.stepIndex % pattern.notes.length;
       const freq = pattern.notes[idx];
@@ -107,8 +120,9 @@ class AudioManager {
   }
 
   playSe(type: SeType): void {
+    if (this.muted || this.seVolume <= 0) return;
     this.unlock();
-    if (!this.ctx || !this.seGain || this.seVolume <= 0) return;
+    if (!this.ctx || !this.seGain) return;
 
     if (type === 'select') {
       this.playTone(523.25, 0.08, 'triangle', this.seGain);
@@ -122,9 +136,10 @@ class AudioManager {
   }
 
   playJingle(): void {
-    this.unlock();
     this.stopBgm();
-    if (!this.ctx || !this.seGain || this.seVolume <= 0) return;
+    if (this.muted || this.seVolume <= 0) return;
+    this.unlock();
+    if (!this.ctx || !this.seGain) return;
     this.playSequence([523.25, 659.25, 783.99, 1046.5, 987.77, 1046.5], 0.14, 'triangle', this.seGain);
   }
 

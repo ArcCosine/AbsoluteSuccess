@@ -60,4 +60,5 @@ export interface SaveData {
   locale: LocaleCode;
   bgmVolume: number;
   seVolume: number;
+  muted: boolean;
 }

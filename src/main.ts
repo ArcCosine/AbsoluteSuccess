@@ -12,7 +12,7 @@ import {
 } from './core/share';
 import { loadSaveData, saveSaveData } from './core/storage';
 import type { GameState, SaveData, StatKey } from './core/types';
-import { FLAG_ICONS, SHARE_ICONS } from './ui/icons';
+import { FLAG_ICONS, SHARE_ICONS, SOUND_ICONS } from './ui/icons';
 
 const STAT_ICONS: Record<StatKey, string> = {
   wealth: '💰',
@@ -45,12 +45,53 @@ class App {
     this.root = root;
     this.save = loadSaveData();
     audio.setVolumes(this.save.bgmVolume, this.save.seVolume);
+    audio.setMuted(this.save.muted);
     this.bindKeyboard();
   }
 
   async init(): Promise<void> {
     await i18n.load(this.save.locale);
     this.render();
+  }
+
+  private isSoundOn(): boolean {
+    return !this.save.muted && (this.save.bgmVolume > 0 || this.save.seVolume > 0);
+  }
+
+  private syncSoundFab(btn: HTMLButtonElement): void {
+    const soundOn = this.isSoundOn();
+    const label = soundOn ? i18n.t('soundToggleOn') : i18n.t('soundToggleOff');
+    btn.classList.toggle('sound-on', soundOn);
+    btn.classList.toggle('sound-off', !soundOn);
+    btn.setAttribute('aria-pressed', String(soundOn));
+    btn.setAttribute('aria-label', label);
+    btn.setAttribute('title', label);
+    btn.innerHTML = `${soundOn ? SOUND_ICONS.on : SOUND_ICONS.off}<span class="sound-fab-dot" aria-hidden="true"></span>`;
+  }
+
+  private toggleSound(btn?: HTMLButtonElement | null): void {
+    const nextSoundOn = !this.isSoundOn();
+    if (nextSoundOn) {
+      this.save.muted = false;
+      if (this.save.bgmVolume <= 0 && this.save.seVolume <= 0) {
+        this.save.bgmVolume = 0.5;
+        this.save.seVolume = 0.7;
+        audio.setVolumes(this.save.bgmVolume, this.save.seVolume);
+      }
+      audio.setMuted(false);
+      audio.unlock();
+      audio.playSe('select');
+      if (this.screen === 'game' && this.game) {
+        this.updateBgmForGame(0);
+      }
+    } else {
+      this.save.muted = true;
+      audio.setMuted(true);
+    }
+    saveSaveData(this.save);
+    if (btn) {
+      this.syncSoundFab(btn);
+    }
   }
 
   private bindKeyboard(): void {
@@ -89,7 +130,7 @@ class App {
         this.updateFocusHighlight(items);
       } else if (key === 'Enter' || key === ' ') {
         const active = document.activeElement;
-        if (active && active.tagName === 'INPUT') return;
+        if (active && (active.tagName === 'INPUT' || active.classList.contains('sound-fab'))) return;
         e.preventDefault();
         this.keyboardActive = true;
         const target = items[this.focusIndex] ?? items[0];
@@ -413,6 +454,9 @@ class App {
       `;
     }
 
+    const soundOn = this.isSoundOn();
+    const soundLabel = soundOn ? i18n.t('soundToggleOn') : i18n.t('soundToggleOff');
+
     this.root.innerHTML = `
       <div class="card hud">
         ${hudHtml}
@@ -423,7 +467,15 @@ class App {
         ${omenHtml}
       </div>
       ${bottomHtml}
-      <div class="controls-hint">${i18n.t('controlsHint')}</div>
+      <div class="controls-hint game-controls-hint">${i18n.t('controlsHint')}</div>
+      <button
+        type="button"
+        class="sound-fab ${soundOn ? 'sound-on' : 'sound-off'}"
+        data-action="toggleSound"
+        aria-pressed="${soundOn}"
+        aria-label="${soundLabel}"
+        title="${soundLabel}"
+      >${soundOn ? SOUND_ICONS.on : SOUND_ICONS.off}<span class="sound-fab-dot" aria-hidden="true"></span></button>
     `;
 
     const canvas = this.root.querySelector<HTMLCanvasElement>('#territory-canvas');
@@ -441,6 +493,10 @@ class App {
       this.territoryCanvas.start();
     }
 
+    const soundFab = this.root.querySelector<HTMLButtonElement>('[data-action="toggleSound"]');
+    soundFab?.addEventListener('click', () => {
+      this.toggleSound(soundFab);
+    });
     this.root.querySelector('[data-action="settings"]')?.addEventListener('click', () => {
       audio.playSe('select');
       this.goTo('settings');
@@ -696,12 +752,20 @@ class App {
 
     this.root.querySelector<HTMLInputElement>('#bgm-vol')?.addEventListener('input', (e) => {
       this.save.bgmVolume = Number((e.target as HTMLInputElement).value);
+      if (this.save.bgmVolume > 0 && this.save.muted) {
+        this.save.muted = false;
+        audio.setMuted(false);
+      }
       audio.setVolumes(this.save.bgmVolume, this.save.seVolume);
       saveSaveData(this.save);
     });
 
     this.root.querySelector<HTMLInputElement>('#se-vol')?.addEventListener('input', (e) => {
       this.save.seVolume = Number((e.target as HTMLInputElement).value);
+      if (this.save.seVolume > 0 && this.save.muted) {
+        this.save.muted = false;
+        audio.setMuted(false);
+      }
       audio.setVolumes(this.save.bgmVolume, this.save.seVolume);
       saveSaveData(this.save);
       audio.playSe('select');

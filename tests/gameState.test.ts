@@ -18,8 +18,10 @@ import {
   FAIL_CHANCE,
   MAX_TURNS,
 } from '../src/core/gameState';
+import { audio } from '../src/core/audio';
 import { i18n, type LocaleData } from '../src/core/i18n';
 import { buildShareText, getShareUrls } from '../src/core/share';
+import { loadSaveData } from '../src/core/storage';
 
 const ja = jaJson as LocaleData;
 const en = enJson as LocaleData;
@@ -315,5 +317,15 @@ describe('i18n JSON integrity (all 9 languages)', () => {
 
     i18n.setLocaleDataForTest('en', en);
     expect(i18n.formatWealth(1_000)).toBe('$1,000');
+  });
+
+  it('toggles audio mute state cleanly and defaults SaveData.muted to false', () => {
+    const save = loadSaveData();
+    expect(save.muted).toBe(false);
+
+    audio.setMuted(true);
+    expect(audio.isMuted()).toBe(true);
+    audio.setMuted(false);
+    expect(audio.isMuted()).toBe(false);
   });
 });

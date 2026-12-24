@@ -29,6 +29,8 @@
     "language": "Idioma",
     "bgmVolume": "Volumen BGM",
     "seVolume": "Volumen SE",
+    "soundToggleOn": "Sonido: ON (silenciar)",
+    "soundToggleOff": "Sonido: OFF (activar sonido)",
     "resetSave": "Reiniciar Datos",
     "resetConfirm": "¿Reiniciar tu galería de finales desbloqueados?",
     "phaseEarly": "Fase Inicial",
